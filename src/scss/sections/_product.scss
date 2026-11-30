@@ -755,6 +755,10 @@
       .btn {
         width: 100%;
         gap: 0.5rem;
+
+        @include dosm {
+          --btn-padding-x: 1rem;
+        }
       }
     }
 
