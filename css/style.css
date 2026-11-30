@@ -10128,6 +10128,9 @@ canvas {
   .product__block-btns {
     gap: 1rem;
   }
+  .product__block-btns .btn {
+    --btn-padding-x: 1rem;
+  }
   .product__trade {
     padding: 3rem;
   }
