@@ -95,6 +95,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 2rem;
+      height: 100%;
 
       @include sm {
         gap: 1.5rem;
@@ -105,6 +106,7 @@
       display: flex;
       flex-direction: column;
       gap: 2rem;
+      height: 100%;
 
       @include sm {
         gap: 0.8rem;
@@ -232,6 +234,8 @@
       --btn-height: 3.4rem;
       --btn-padding-x: 1rem;
       --btn-border-radius: 0.5rem;
+
+      margin-top: auto;
 
       font-size: 1.2rem;
 

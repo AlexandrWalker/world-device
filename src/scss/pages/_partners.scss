@@ -1,0 +1,50 @@
+@use './../mixins' as *;
+
+.partners-page {
+
+  .article {
+
+    &__head {
+
+      @include dosm {
+        margin-bottom: 0;
+      }
+    }
+
+    &__body {
+
+      @include dosm {
+        grid-row: 2 / 3;
+      }
+    }
+
+    &__content {
+
+      ul {
+
+        li {
+          color: var(--navy);
+
+          &::before {
+            background-color: var(--navy);
+          }
+        }
+      }
+
+      p {
+        color: var(--black);
+
+        b {
+          color: var(--black);
+        }
+
+        a {
+
+          &::after {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+}

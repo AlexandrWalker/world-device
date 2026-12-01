@@ -286,6 +286,13 @@
   @include sm {
     padding: 1rem;
   }
+
+  &:has(#popup-product) {
+
+    @include sm {
+      padding: 0;
+    }
+  }
 }
 
 .f-panzoom__wrapper {

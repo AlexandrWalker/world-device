@@ -124,6 +124,18 @@ input[type=submit].btn,
     }
   }
 
+  &--green {
+    --btn-color: var(--white);
+    --btn-background: var(--green);
+
+    &:hover {
+
+      @include dosm {
+        --btn-background: var(--green-2);
+      }
+    }
+  }
+
   &--yellow {
     --btn-background: #FFDD2D;
     --btn-padding-x: 1rem;
