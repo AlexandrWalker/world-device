@@ -135,7 +135,7 @@
     }
 
     &-loop {
-      display: flex;
+      display: none;
       justify-content: center;
       align-items: center;
       width: 3.4rem;
@@ -153,6 +153,7 @@
       z-index: 3;
 
       @include dosm {
+        display: flex;
         width: 5.4rem;
         height: 5.4rem;
         border-radius: 0.9rem;

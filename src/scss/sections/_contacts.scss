@@ -153,6 +153,7 @@
       width: 100%;
       padding: 0 2rem;
 
+      top: 50%;
       left: 0;
     }
 
@@ -175,9 +176,6 @@
   }
 
   &__info {
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
     padding: 2rem;
     background-color: var(--white);
     border-radius: 1.2rem;
@@ -188,23 +186,50 @@
       border-radius: 1.8rem;
     }
 
-    &-text {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
+    h2 {
+      padding-top: 0;
+
+      color: var(--navy);
+    }
+
+    p {
+      color: var(--black);
 
       @include dosm {
-        gap: 2rem;
+        margin-bottom: 3rem;
       }
     }
 
     a {
       color: var(--blue);
+      text-decoration: none;
 
       &:hover {
 
         @include dosm {
           text-decoration: underline;
+        }
+      }
+
+      &::after {
+        display: none;
+      }
+    }
+
+    .quote {
+      background-color: var(--body-bg);
+
+      @include dosm {
+        margin-bottom: 3rem;
+      }
+
+      &__body {
+
+        p {
+
+          @include sm {
+            // font-size: 1.4rem;
+          }
         }
       }
     }

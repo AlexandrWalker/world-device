@@ -3,13 +3,15 @@
 .hero {
   padding-top: calc(var(--header-height) + var(--section-padding-top));
   padding-bottom: 0;
-  min-height: 84.8rem;
+  // min-height: 84.8rem;
+  height: 84.8rem;
 
   position: relative;
   z-index: 1;
 
   @include sm {
-    min-height: 68.6rem;
+    // min-height: 68.6rem;
+    height: 68.6rem;
   }
 
   .trade-in-page & {
@@ -40,7 +42,9 @@
 
   &__item {
     height: 100%;
-    padding: 4.6rem 0 27.5rem 0;
+    // padding: 4.6rem 0 27.5rem 0;
+    // padding: 3.5rem 0 27.5rem 0;
+    padding: 3.5rem 0;
 
     position: relative;
 
@@ -49,7 +53,8 @@
       flex-direction: column;
       gap: 4rem;
       // padding: 2rem 0 31.2rem 0;
-      padding: 2rem 0 35.2rem 0;
+      // padding: 2rem 0 35.2rem 0;
+      padding: 2rem 0;
     }
 
     .trade-in-page & {
@@ -129,10 +134,13 @@
     }
 
     &-btn {
-      pointer-events: none;
 
-      .swiper-slide-active & {
-        pointer-events: all;
+      .main-page & {
+        pointer-events: none;
+
+        .swiper-slide-active & {
+          pointer-events: all;
+        }
       }
     }
 
@@ -246,7 +254,7 @@
     height: auto;
 
     position: absolute;
-    bottom: 0;
+    bottom: -0.1rem;
     left: 0;
     z-index: 4;
 

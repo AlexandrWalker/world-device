@@ -1,0 +1,121 @@
+@use './../mixins' as *;
+
+.question {
+
+  &__inner {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 3rem;
+
+    @include dosm {
+      grid-template-columns: repeat(12, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  &__body {
+    grid-row: 2/3;
+
+    @include dosm {
+      grid-column: 1/10;
+      grid-row: 1/2;
+    }
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+
+    @include dosm {
+      gap: 5rem;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    @include dosm {
+      gap: 3rem;
+    }
+
+    &-head {
+      font-weight: 700;
+      font-size: 2.5rem;
+      line-height: 140%;
+
+      @include dosm {
+        font-size: 3rem;
+      }
+    }
+
+    &-body {
+
+      .faq {
+
+        &__items {
+          max-width: 100%;
+        }
+      }
+    }
+  }
+
+  &__side {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem 1.5rem;
+    border-radius: 1.2rem;
+    background-color: var(--white);
+    height: fit-content;
+
+    @include dosm {
+      grid-column: 10/13;
+      grid-row: 1/2;
+
+      padding: 3rem;
+      border-radius: 1.8rem;
+      margin-top: 7.2rem;
+
+      position: sticky;
+      top: 13rem;
+    }
+
+    p {
+      font-weight: 700;
+      font-size: 2.5rem;
+      line-height: 140%;
+
+      @include dosm {
+        font-size: 3rem;
+      }
+    }
+
+    li {
+      margin-bottom: 2rem;
+
+      @include dosm {
+        margin-bottom: 1.5rem;
+      }
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      a {
+        text-decoration: underline;
+        text-decoration-skip-ink: none;
+        color: var(--navy);
+
+        &:hover {
+
+          @include dosm {
+            text-decoration: none;
+          }
+        }
+      }
+    }
+  }
+}

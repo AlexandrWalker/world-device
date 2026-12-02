@@ -556,8 +556,16 @@
     @include dosm {
       display: block;
       padding: 1.8rem 2rem 1.8rem 2rem;
-      background-color: var(--blue-2);
+      background-color: #FF4053;
       grid-column: 1/4;
+    }
+
+    &:hover {
+
+      img {
+        animation-play-state: paused;
+        cursor: pointer;
+      }
     }
 
     &-text {

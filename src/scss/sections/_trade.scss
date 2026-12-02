@@ -32,11 +32,20 @@
       border-radius: 1.8rem;
       background-color: var(--white);
       box-shadow: 0px 16px 38.2px rgba(48, 99, 180, 0.1);
+      transition: margin 0.5s ease;
 
       position: relative;
 
       @include dosm {
         padding: 2rem 3rem 4rem 3rem;
+      }
+
+      &:hover {
+
+        @include dosm {
+          margin-top: -1rem;
+          margin-bottom: 1rem;
+        }
       }
     }
 
@@ -145,10 +154,12 @@
     }
 
     &--hidden {
-      display: none !important;
+      opacity: 0.5;
+      pointer-events: none;
 
       .trade-form-check & {
-        display: flex !important;
+        opacity: 1;
+        pointer-events: all;
       }
     }
 
