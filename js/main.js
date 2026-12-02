@@ -771,13 +771,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const coverBodies = document.querySelectorAll('.product__cover-body');
     if (!coverBodies.length) return;
 
+    // Проверяем брейкпоинт 600px
+    const desktopMedia = window.matchMedia('(min-width: 600px)');
+
     coverBodies.forEach(coverBody => {
-      const zoomBtn = coverBody.querySelector('.js-zoom-btn');
       const slider = coverBody.querySelector('.product__slider');
+      if (!slider) return;
 
-      if (!zoomBtn || !slider) return;
+      // Вешаем один обработчик на весь блок coverBody (делегирование)
+      coverBody.addEventListener('click', (e) => {
+        const isDesktop = desktopMedia.matches; // true от 600px и выше, false до 600px
 
-      zoomBtn.addEventListener('click', (e) => {
+        // Определяем целевой селектор в зависимости от ширины экрана
+        const activeSelector = isDesktop
+          ? '.product__cover-loop.js-zoom-btn'
+          : '.swiper-wrapper.js-zoom-btn';
+
+        // Проверяем, был ли клик совершен именно по активному для текущей ширины блоку
+        const targetZoomBtn = e.target.closest(activeSelector);
+        if (!targetZoomBtn || !coverBody.contains(targetZoomBtn)) return;
+
         e.preventDefault();
 
         const sliderImages = slider.querySelectorAll('.product__slide img');
