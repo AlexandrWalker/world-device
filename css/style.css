@@ -11396,6 +11396,9 @@ canvas {
   .template__title h2 {
     font-size: 3.5rem;
   }
+  .template__banner-btns .btn {
+    --btn-background: var(--white);
+  }
   .template__body {
     padding: 3rem 2rem 3rem 2rem;
     min-height: 44rem;
