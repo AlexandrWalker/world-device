@@ -4530,6 +4530,7 @@ canvas {
 .template__banner-btns .btn {
   --btn-padding-x: 1.5rem;
   gap: 1rem;
+  font-size: 1.6rem;
 }
 .template__banner-btns .btn img {
   width: 3rem;
@@ -9611,9 +9612,6 @@ canvas {
     flex-direction: row;
     flex-wrap: wrap;
   }
-  .template__banner-btns .btn {
-    font-size: 1.6rem;
-  }
   .toolbar {
     display: none;
   }
@@ -11948,7 +11946,7 @@ canvas {
   }
   .reviews__item {
     gap: 3rem;
-    padding: 1.5rem 0.8rem;
+    padding: 0.8rem;
     border-radius: 1.2rem;
   }
   .reviews__item-wrapper {

@@ -2502,8 +2502,8 @@ document.addEventListener('DOMContentLoaded', () => {
         autoSlidesView: true,
         highlight: false,
         swiperOptions: {
-          slidesPerGroup: 1,
-          slidesPerView: 'auto',
+          slidesPerGroup: 2,
+          slidesPerView: 2,
           spaceBetween: 8,
           speed: 500,
           grabCursor: true,
