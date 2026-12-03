@@ -313,14 +313,47 @@ document.addEventListener('DOMContentLoaded', () => {
   /**
    * Управляет поведением хэдера.
    */
+  // (function () {
+  //   const html = document.documentElement;
+  //   const header = document.getElementById('header');
+  //   const footer = document.getElementById('footer');
+  //   const firstHeight = 10;
+
+  //   let startScrollTop = null; // Первоначальная позиция до начала скролла
+  //   let fixedClassTimeout = null; // Таймер остановки скролла
+
+  //   const scrollPosition = () => window.pageYOffset || html.scrollTop;
+
+  //   if (footer) {
+  //     const footerObserver = new IntersectionObserver(([entry]) => {
+  //       html.classList.toggle('footer-show', entry.isIntersecting);
+  //     });
+  //     footerObserver.observe(footer);
+  //   }
+
+  //   let lastScrollTop = scrollPosition();
+
+  //   window.addEventListener('scroll', () => {
+  //     clearTimeout(fixedClassTimeout);
+
+  //     fixedClassTimeout = setTimeout(() => {
+  //       const currentScroll = scrollPosition();
+
+  //       if (currentScroll > lastScrollTop && currentScroll > firstHeight) {
+  //         html.classList.add('header-fixed');
+  //       } else if (currentScroll < lastScrollTop || currentScroll <= firstHeight) {
+  //         html.classList.remove('header-fixed');
+  //       }
+
+  //       lastScrollTop = Math.max(0, currentScroll);
+  //     }, 0);
+  //   }, { passive: true });
+  // })();
+
   (function () {
     const html = document.documentElement;
-    const header = document.getElementById('header');
     const footer = document.getElementById('footer');
     const firstHeight = 10;
-
-    let startScrollTop = null; // Первоначальная позиция до начала скролла
-    let fixedClassTimeout = null; // Таймер остановки скролла
 
     const scrollPosition = () => window.pageYOffset || html.scrollTop;
 
@@ -331,23 +364,12 @@ document.addEventListener('DOMContentLoaded', () => {
       footerObserver.observe(footer);
     }
 
-    let lastScrollTop = scrollPosition();
+    const updateHeaderFixed = () => {
+      html.classList.toggle('header-fixed', scrollPosition() > firstHeight);
+    };
 
-    window.addEventListener('scroll', () => {
-      clearTimeout(fixedClassTimeout);
-
-      fixedClassTimeout = setTimeout(() => {
-        const currentScroll = scrollPosition();
-
-        if (currentScroll > lastScrollTop && currentScroll > firstHeight) {
-          html.classList.add('header-fixed');
-        } else if (currentScroll < lastScrollTop || currentScroll <= firstHeight) {
-          html.classList.remove('header-fixed');
-        }
-
-        lastScrollTop = Math.max(0, currentScroll);
-      }, 0);
-    }, { passive: true });
+    window.addEventListener('scroll', updateHeaderFixed, { passive: true });
+    updateHeaderFixed();
   })();
 
   /**
