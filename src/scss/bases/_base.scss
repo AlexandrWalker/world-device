@@ -9,6 +9,8 @@ html {
   font-size: calc(100dvw / var(--refRes) * 10);
   scroll-behavior: smooth;
 
+  background: var(--body-bg, #F3F3F7);
+
   @include sm {
     --refRes: 390;
   }
@@ -24,7 +26,7 @@ html {
 
 body {
   min-width: 320px;
-  background: var(--body-bg);
+  background: var(--body-bg, #F3F3F7);
 
   font-family: var(--font-family);
   font-display: swap;
@@ -50,6 +52,7 @@ body {
   min-height: 100vh;
   padding-top: env(safe-area-inset-top, 20px);
   padding-bottom: env(safe-area-inset-bottom, 20px);
+
   overflow: clip;
 
   position: relative;

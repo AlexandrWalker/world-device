@@ -130,14 +130,17 @@
     padding: 0 var(--container-padding) 2rem var(--container-padding);
     margin-right: calc(var(--container-padding) * -1);
     margin-left: calc(var(--container-padding) * -1);
-    background-color: var(--white);
-
+    
     position: sticky;
     top: 0;
     z-index: 2;
 
     @include dosm {
       display: none;
+    }
+
+    .modal & {
+      background-color: var(--white);
     }
 
     .trade &,

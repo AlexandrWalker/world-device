@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru" class="inner-page akcii-page">
+@@include('blocks/head.html', {"title": "World Devices"})
+
+<body>
+  <div class="wrapper">
+    <!-- Шапка -->
+    @@include('./blocks/header.html')
+    <main id="main" class="main">
+
+      <section class="template">
+        <div class="container">
+          <div class="template__inner">
+
+            <div class="breadcrumbs">
+              <ul>
+                <li>
+                  <a href="/world-device">
+                    <span>
+                      На главную
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <span>
+                    Акции
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="template__wrapper">
+              <div class="template__title" data-split="lines">
+                <h1>
+                  Акции
+                </h1>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="blog">
+        <div class="container">
+          <div class="blog__inner">
+
+            <div class="blog__body">
+              <div class="blog__wrapper">
+                <div class="blog__items anim-items">
+                  @@loop('./elements/akcii-item.html', './data/akcii-items.json')
+                </div>
+                <div class="pagination">
+                  <div class="pagination__items">
+                    <button class="pagination__item pagination__item--active">
+                      1
+                    </button>
+                    <button class="pagination__item">
+                      2
+                    </button>
+                    <button class="pagination__item">
+                      3
+                    </button>
+                    <button class="pagination__item">
+                      4
+                    </button>
+                    <div class="pagination__ellipsis">
+                      ...
+                    </div>
+                    <button class="pagination__item">
+                      10
+                    </button>
+                    <button class="pagination__item">
+                      11
+                    </button>
+                  </div>
+                  <button class="pagination__btn">
+                    <i class="icon-arrow"></i>
+                  </button>
+                </div>
+                <button class="btn btn--more">
+                  Показать еще
+                  <i class="icon-arrow-circle-inside"></i>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="sample">
+        <div class="container">
+          <div class="sample__inner general__content">
+
+            <div class="general__body">
+
+              <div class="sample__content">
+                <div class="sample__tags">
+                  <a href="/">
+                    тег 1
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                  <a href="/">
+                    текст в теге
+                  </a>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <div class="modal__overlay"></div>
+    </main>
+    <!-- Подвал -->
+    @@include('blocks/footer.html')

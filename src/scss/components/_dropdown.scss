@@ -46,6 +46,13 @@
     }
   }
 
+  &__input {
+    visibility: hidden;
+    position: absolute;
+    top: -99999px;
+    left: -999999px;
+  }
+
   &__label {
     display: block;
     width: 100%;

@@ -234,12 +234,12 @@
       background-color: var(--navy-05);
       transition: all 0.3s ease;
 
-      &:hover {
+      // &:hover {
 
-        @include dosm {
-          background-color: var(--blue-2-05);
-        }
-      }
+      //   @include dosm {
+      //     background-color: var(--blue-2-05);
+      //   }
+      // }
 
       .trade__block-request & {
         flex-direction: column;
@@ -254,6 +254,26 @@
 
       .check {
         position: static;
+      }
+
+      &:hover {
+
+        @include dosm {
+          background-color: var(--blue);
+          color: var(--white);
+
+          .trade__block-request & {
+            background-color: var(--navy);
+          }
+
+          .check {
+            border-color: var(--white);
+          }
+
+          .trade__block-item--title {
+            color: var(--white);
+          }
+        }
       }
 
       &:has(input:checked) {
@@ -345,6 +365,14 @@
         @include sm {
           gap: 1.5rem;
           margin-bottom: 0;
+        }
+
+        &:has(input:required) {
+          margin-bottom: 1rem;
+
+          @include dosm {
+            margin-bottom: 0;
+          }
         }
       }
 

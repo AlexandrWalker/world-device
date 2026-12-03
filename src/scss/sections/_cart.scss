@@ -861,6 +861,25 @@
         padding: 1.5rem 6rem 2rem 4.2rem;
       }
 
+      &:hover {
+
+        @include dosm {
+          background-color: var(--blue);
+
+          .cart__block-suptitle {
+            color: var(--white);
+          }
+
+          .cart__block-text {
+            color: var(--white);
+          }
+
+          .check {
+            border-color: var(--white);
+          }
+        }
+      }
+
       &:has(input:checked) {
         background-color: var(--blue);
 

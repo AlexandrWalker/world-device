@@ -414,14 +414,17 @@
     img {
       padding-top: 2rem;
       margin-bottom: 2rem;
-      width: 100%;
-      height: auto;
+      width: 100% !important;
+      // height: auto;
       // object-fit: contain;
       object-fit: cover;
+      height: 42.2rem !important;
 
       @include sm {
         padding-top: 1rem;
         margin-bottom: 2rem;
+
+        height: 19.2rem !important;
       }
     }
 
@@ -554,7 +557,7 @@
       }
     }
 
-    div:not(.article__table, .quote, .quote *, .sample__tags, .blog__items, .blog__item, .blog__item *, .article__items, .article__item, .article__item *, .table-responsive) {
+    div:not(.article__table, .quote, .quote *, .sample__tags, .blog__items, .blog__item, .blog__item *, .article__items, .article__item, .article__item *, .table-responsive, .article__toc) {
       padding: 3rem 2rem;
       margin-bottom: 2rem;
       border-radius: 0.5rem;

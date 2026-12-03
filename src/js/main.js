@@ -34,6 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const lenis = new Lenis();
     window.lenis = lenis;
 
+    lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
 
@@ -323,33 +324,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const scrollPosition = () => window.pageYOffset || html.scrollTop;
 
-    const footerObserver = new IntersectionObserver(([entry]) => {
-      html.classList.toggle('footer-show', entry.isIntersecting);
-    });
-    footerObserver.observe(footer);
-
-    if (startScrollTop === null) {
-      startScrollTop = scrollPosition();
+    if (footer) {
+      const footerObserver = new IntersectionObserver(([entry]) => {
+        html.classList.toggle('footer-show', entry.isIntersecting);
+      });
+      footerObserver.observe(footer);
     }
 
-    window.addEventListener('scroll', () => {
+    let lastScrollTop = scrollPosition();
 
+    window.addEventListener('scroll', () => {
       clearTimeout(fixedClassTimeout);
 
       fixedClassTimeout = setTimeout(() => {
         const currentScroll = scrollPosition();
 
-        if (currentScroll > startScrollTop && currentScroll > firstHeight) {
-          if (!html.classList.contains('header-fixed')) {
-            html.classList.add('header-fixed');
-          }
-        } else {
-          if (html.classList.contains('header-fixed')) {
-            html.classList.remove('header-fixed');
-          }
+        if (currentScroll > lastScrollTop && currentScroll > firstHeight) {
+          html.classList.add('header-fixed');
+        } else if (currentScroll < lastScrollTop || currentScroll <= firstHeight) {
+          html.classList.remove('header-fixed');
         }
 
-        startScrollTop = null;
+        lastScrollTop = Math.max(0, currentScroll);
       }, 0);
     }, { passive: true });
   })();
@@ -436,7 +432,7 @@ document.addEventListener('DOMContentLoaded', () => {
       closeSearch();
       catalogBtns.forEach(btn => btn.classList.add('catalog-btn--open'));
       document.documentElement.classList.add('catalog-menu--open');
-      if (typeof lenis !== 'undefined') lenis.stop();
+      if (window.lenis) window.lenis.stop();
       // updateAllWrappersHeight();
       if (!isMobileQuery.matches && menuBlocks.length > 0) {
         switchTab(menuBlocks[0].getAttribute('data-target'));
@@ -447,7 +443,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeCatalog = () => {
       catalogBtns.forEach(btn => btn.classList.remove('catalog-btn--open'));
       document.documentElement.classList.remove('catalog-menu--open');
-      if (typeof lenis !== 'undefined') lenis.start();
+      if (window.lenis) window.lenis.start();
       document.dispatchEvent(new CustomEvent('menu:close'));
       resetTabs();
       syncBurgerBtnState();
@@ -466,13 +462,13 @@ document.addEventListener('DOMContentLoaded', () => {
       closeCatalog();
       closeSearch();
       document.documentElement.classList.add('burger-menu--open');
-      if (typeof lenis !== 'undefined') lenis.stop();
+      if (window.lenis) window.lenis.stop();
       syncBurgerBtnState();
     };
 
     const closeBurger = () => {
       document.documentElement.classList.remove('burger-menu--open');
-      if (typeof lenis !== 'undefined') lenis.start();
+      if (window.lenis) window.lenis.start();
       document.dispatchEvent(new CustomEvent('menu:close'));
       syncBurgerBtnState();
     };
@@ -482,14 +478,14 @@ document.addEventListener('DOMContentLoaded', () => {
       closeBurger();
       if (mobileSearchBtn) mobileSearchBtn.classList.add('mobile-search-btn--open');
       document.documentElement.classList.add('mobile-search-menu--open');
-      if (typeof lenis !== 'undefined') lenis.stop();
+      if (window.lenis) window.lenis.stop();
       syncBurgerBtnState();
     };
 
     const closeSearch = () => {
       if (mobileSearchBtn) mobileSearchBtn.classList.remove('mobile-search-btn--open');
       document.documentElement.classList.remove('mobile-search-menu--open');
-      if (typeof lenis !== 'undefined') lenis.start();
+      if (window.lenis) window.lenis.start();
       syncBurgerBtnState();
     };
 
@@ -754,13 +750,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const currentBlock = e.currentTarget.closest('.product__block');
       if (!currentBlock) return;
 
-      Fancybox.bind("[data-fancybox]", {
-        on: {
-          destroy: () => {
-            currentBlock.classList.add('product__block--active');
-          }
-        }
-      });
+      currentBlock.dataset.pendingActive = 'true';
     });
   })();
 
@@ -793,22 +783,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
         e.preventDefault();
 
-        const sliderImages = slider.querySelectorAll('.product__slide img');
-        if (!sliderImages.length) return;
+        const slides = Array.from(slider.querySelectorAll('.product__slide:not(.swiper-slide-duplicate)'));
+        if (!slides.length) return;
 
-        const activeSlide = slider.querySelector('.swiper-slide-active');
-        let startIndex = 0;
+        // Восстанавливаем исходный порядок слайдов (в режиме loop Swiper переставляет их в DOM)
+        slides.sort((a, b) => {
+          const indexA = Number(a.dataset.swiperSlideIndex ?? 0);
+          const indexB = Number(b.dataset.swiperSlideIndex ?? 0);
+          return indexA - indexB;
+        });
 
-        if (activeSlide) {
-          const allSlides = Array.from(slider.querySelectorAll('.product__slide'));
-          startIndex = allSlides.indexOf(activeSlide);
-          if (startIndex === -1) startIndex = 0;
-        }
+        const startIndex = slider.swiper ? slider.swiper.realIndex : 0;
 
-        const imagesArray = Array.from(sliderImages).map(img => ({
-          src: img.getAttribute('src') || img.src,
-          thumb: img.getAttribute('src') || img.src
-        }));
+        const imagesArray = slides
+          .map(slide => slide.querySelector('img'))
+          .filter(Boolean)
+          .map(img => ({
+            src: img.getAttribute('src') || img.src,
+            thumb: img.getAttribute('src') || img.src
+          }));
+
+        if (!imagesArray.length) return;
 
         Fancybox.show(imagesArray, {
           startIndex: startIndex,
@@ -885,76 +880,155 @@ document.addEventListener('DOMContentLoaded', () => {
   })();
 
   /**
-   * Функция аккордиона
+   * Функция аккордиона с компенсацией высоты айтемов при закрытии
    */
   (function accordionFunc() {
     const accordionContainers = document.querySelectorAll('.accordion-items');
     if (!accordionContainers.length) return;
 
     const activeClass = 'accordion-item--active';
+    const TRANSITION_DURATION = 330; // 300ms анимация + 30ms запас
 
-    // 1. Клик на элементы аккордеона
+    let scrollCompensationRaf = null;
+    let refreshTimer = null;
+
+    // Синхронное обновление размеров для Lenis и пересчёт координат для GSAP
+    const syncScrollEngines = () => {
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => {
+        if (window.lenis && typeof window.lenis.resize === 'function') {
+          window.lenis.resize();
+        }
+        if (typeof ScrollTrigger !== 'undefined') {
+          ScrollTrigger.refresh();
+        }
+      }, TRANSITION_DURATION);
+    };
+
+    // Мгновенный сдвиг скролла через Lenis без конфликта с инерцией
+    const instantScrollBy = (diff) => {
+      if (window.lenis && typeof window.lenis.scrollTo === 'function') {
+        const currentScroll = window.lenis.scroll ?? window.scrollY;
+        window.lenis.scrollTo(currentScroll + diff, { immediate: true, force: true });
+      } else {
+        window.scrollBy(0, diff);
+      }
+    };
+
+    const stopScrollCompensation = () => {
+      if (scrollCompensationRaf) {
+        cancelAnimationFrame(scrollCompensationRaf);
+        scrollCompensationRaf = null;
+      }
+    };
+
+    window.addEventListener('wheel', stopScrollCompensation, { passive: true });
+    window.addEventListener('touchmove', stopScrollCompensation, { passive: true });
+
+    // Удерживаем опорный элемент на том же месте экрана во время перестройки высоты
+    const keepAnchorInPlace = (anchorEl, initialTop) => {
+      stopScrollCompensation();
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const currentTop = anchorEl.getBoundingClientRect().top;
+        const diff = currentTop - initialTop;
+
+        if (Math.abs(diff) > 0.5) {
+          instantScrollBy(diff);
+        }
+
+        if (now - startTime < TRANSITION_DURATION) {
+          scrollCompensationRaf = requestAnimationFrame(step);
+        } else {
+          scrollCompensationRaf = null;
+          if (window.lenis && typeof window.lenis.resize === 'function') {
+            window.lenis.resize();
+          }
+          if (typeof ScrollTrigger !== 'undefined') {
+            ScrollTrigger.refresh();
+          }
+        }
+      };
+
+      scrollCompensationRaf = requestAnimationFrame(step);
+    };
+
+    const closeAllAccordions = () => {
+      const activeItems = Array.from(document.querySelectorAll(`.accordion-item.${activeClass}`));
+      if (!activeItems.length) return;
+
+      // Проверяем, есть ли закрываемый аккордеон ВЫШЕ текущей области видимости
+      // Если да — фиксируем первый видимый элемент ниже, чтобы страница не подпрыгнула вверх
+      const firstActive = activeItems[0];
+      const isAboveViewport = firstActive.getBoundingClientRect().bottom < 0;
+      const anchorBelow = isAboveViewport ? firstActive.closest('.accordion-items')?.nextElementSibling : null;
+      const anchorTop = anchorBelow ? anchorBelow.getBoundingClientRect().top : 0;
+
+      activeItems.forEach((item) => item.classList.remove(activeClass));
+      accordionContainers.forEach((container) => container.classList.remove('activated'));
+
+      if (anchorBelow) {
+        keepAnchorInPlace(anchorBelow, anchorTop);
+      } else {
+        syncScrollEngines();
+      }
+    };
+
+    // 1. Клик по шапке аккордеона
     document.addEventListener('click', (e) => {
-      // Находим ближайшую кнопку/шапку аккордеона, по которой кликнули
       const head = e.target.closest('.accordion-head');
-      if (!head) return;
+
+      if (!head) {
+        if (!e.target.closest('.accordion-items')) {
+          closeAllAccordions();
+        }
+        return;
+      }
 
       const currentItem = head.closest('.accordion-item');
-      const currentContainer = currentItem.closest('.accordion-items');
+      const currentContainer = currentItem?.closest('.accordion-items');
+      if (!currentItem || !currentContainer) return;
 
-      // Находим только элементы этого же уровня (не трогаем вложенные внутрь)
-      const siblingItems = Array.from(currentContainer.children).filter(child =>
+      const initialTop = head.getBoundingClientRect().top;
+
+      const siblingItems = Array.from(currentContainer.children).filter((child) =>
         child.classList.contains('accordion-item')
       );
 
-      // Закрываем соседей на этом же уровне
-      siblingItems.forEach(i => {
-        if (i !== currentItem) i.classList.remove(activeClass);
+      let hasClosedAbove = false;
+      let isBeforeCurrent = true;
+
+      siblingItems.forEach((item) => {
+        if (item === currentItem) {
+          isBeforeCurrent = false;
+          return;
+        }
+        if (item.classList.contains(activeClass)) {
+          item.classList.remove(activeClass);
+          if (isBeforeCurrent) hasClosedAbove = true;
+        }
       });
 
-      // Переключаем текущий элемент
-      currentItem.classList.toggle(activeClass);
+      const willOpen = !currentItem.classList.contains(activeClass);
+      currentItem.classList.toggle(activeClass, willOpen);
 
-      // Управляем классом activated для текущего контейнера
-      const hasActiveChild = siblingItems.some(i => i.classList.contains(activeClass));
-      if (hasActiveChild) {
-        currentContainer.classList.add('activated');
+      const hasActiveChild = siblingItems.some((i) => i.classList.contains(activeClass));
+      currentContainer.classList.toggle('activated', hasActiveChild);
+
+      if (willOpen && hasClosedAbove) {
+        keepAnchorInPlace(head, initialTop);
       } else {
-        currentContainer.classList.remove('activated');
+        syncScrollEngines();
       }
-
-      if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.update();
     });
 
-    // 2. Глобальный обработчик для закрытия при клике ВНЕ аккордеона
-    document.addEventListener('click', (e) => {
-      // Если кликнули внутрь какого-то аккордеона, эту логику пропускаем
-      if (e.target.closest('.accordion-items')) return;
-
-      document.querySelectorAll('.accordion-item').forEach(item => {
-        item.classList.remove(activeClass);
-      });
-      accordionContainers.forEach(container => {
-        container.classList.remove('activated');
-      });
-
-      if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.update();
-    });
-
-    // 3. Глобальный обработчик Escape
+    // 2. Закрытие по клавише Escape
     window.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape') return;
-
-      document.querySelectorAll('.accordion-item').forEach(item => {
-        item.classList.remove(activeClass);
-      });
-      accordionContainers.forEach(container => {
-        container.classList.remove('activated');
-      });
-
-      if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.update();
+      if (e.key === 'Escape') {
+        closeAllAccordions();
+      }
     });
-
   })();
 
   /**
@@ -962,18 +1036,22 @@ document.addEventListener('DOMContentLoaded', () => {
    */
   (function () {
     const menu = document.querySelector('.menu--js');
+    if (!menu) return;
+
     const items = menu.querySelectorAll('.menu__left-item');
     const panels = menu.querySelectorAll('.menu__items');
 
     items.forEach(item => {
       item.addEventListener('mouseenter', () => {
         const target = item.dataset.target;
-        console.log(target);
+        const targetPanel = menu.querySelector(`[data-panel="${target}"]`);
+        if (!targetPanel) return;
+
         items.forEach(i => i.classList.remove('is-active'));
         panels.forEach(p => p.classList.remove('is-active'));
 
         item.classList.add('is-active');
-        document.querySelector(`[data-panel="${target}"]`).classList.add('is-active');
+        targetPanel.classList.add('is-active');
       });
     });
   })();
@@ -1069,207 +1147,135 @@ document.addEventListener('DOMContentLoaded', () => {
   /**
    * Функция смены класса для hero
    */
+  /**
+   * Функция смены класса и плавной перестройки градиентов для hero
+   */
   (function () {
-    const init = () => {
-      const svgEls = document.querySelectorAll('.hero__svg');
-      const swiperEl = document.querySelector('.hero__slider');
+    const svgEls = document.querySelectorAll('.hero__svg');
+    const swiperEl = document.querySelector('.hero__slider');
+    if (!svgEls.length || !swiperEl) return;
 
-      if (!svgEls.length || !swiperEl) return;
+    const THEMES = ['class-blue', 'class-purple', 'class-burgundy', 'class-graffit', 'class-darkblue', 'class-gta'];
+    const FALLBACK = THEMES[0];
+    const DURATION = 500;
 
-      const THEMES = [
-        'class-blue',
-        'class-purple',
-        'class-burgundy',
-        'class-graffit',
-        'class-darkblue',
-        'class-gta',
-      ];
-      const FALLBACK = THEMES[0];
+    const presets = {
+      default: {
+        '#paint0_linear_2053_1213': { x1: -728, y1: -1191.63, x2: -1494.18, y2: -300.773, offsets: [0.29, 1] },
+        '#paint1_linear_2053_1213': { x1: 2283.71, y1: 231.927, x2: 1975.76, y2: -377.776, offsets: [0.29, 1] },
+        '#paint2_linear_2053_1213': { x1: 2277.6, y1: 31.8589, x2: 2183.3, y2: -644.66, offsets: [0.29, 1] },
+        '#paint3_linear_2053_1213': { x1: 0.874827, y1: 515.077, x2: 308.824, y2: 1124.78, offsets: [0.29, 1] },
+      },
+      modified: {
+        '#paint0_linear_2053_1213': { x1: -728, y1: -1191.63, x2: -1295.85, y2: -113.382, offsets: [0, 0.609667] },
+        '#paint1_linear_2053_1213': { x1: 2283.71, y1: 231.927, x2: 1933.76, y2: -159.432, offsets: [0.346154, 1] },
+        '#paint2_linear_2053_1213': { x1: 2277.6, y1: 31.8589, x2: 2183.3, y2: -644.66, offsets: [0.548077, 1] },
+        '#paint3_linear_2053_1213': { x1: 0.869976, y1: 515.077, x2: 366.215, y2: 992.606, offsets: [0.466346, 1] },
+      },
+    };
 
-      let activeTheme = null;
-      let attempts = 0;
-      const MAX_ATTEMPTS = 60;
+    const lerp = (start, end, t) => start + (end - start) * t;
+    const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
-      const applyTheme = (realIndex) => {
-        const nextTheme = THEMES[realIndex] ?? FALLBACK;
+    const controllers = Array.from(svgEls).map((svg) => {
+      let lastModState = null;
+      let rafId = null;
+      const currentValues = {};
+      const gradNodes = {};
 
-        if (nextTheme === activeTheme) return;
+      Object.keys(presets.default).forEach((id) => {
+        const grad = svg.querySelector(id);
+        if (!grad) return;
+        gradNodes[id] = { el: grad, stops: Array.from(grad.querySelectorAll('stop')) };
+        currentValues[id] = JSON.parse(JSON.stringify(presets.default[id]));
+      });
 
-        svgEls.forEach((svgEl) => {
-          if (activeTheme) {
-            svgEl.classList.remove(activeTheme);
-          } else {
-            svgEl.classList.remove(...THEMES);
-          }
-          svgEl.classList.add(nextTheme);
+      const render = (values) => {
+        Object.keys(gradNodes).forEach((id) => {
+          const { el, stops } = gradNodes[id];
+          const val = values[id];
+          el.setAttribute('x1', val.x1.toFixed(4));
+          el.setAttribute('y1', val.y1.toFixed(4));
+          el.setAttribute('x2', val.x2.toFixed(4));
+          el.setAttribute('y2', val.y2.toFixed(4));
+
+          stops.forEach((stop, i) => {
+            if (val.offsets[i] !== undefined) {
+              const num = Number(val.offsets[i].toFixed(6));
+              stop.setAttribute('offset', String(num));
+              if (stop.offset && typeof stop.offset.baseVal === 'number') stop.offset.baseVal = num;
+            }
+          });
         });
-
-        activeTheme = nextTheme;
       };
 
-      const waitForSwiper = () => {
-        if (swiperEl.swiper) {
-          const swiper = swiperEl.swiper;
-          applyTheme(swiper.realIndex);
-          swiper.on('slideChange', () => applyTheme(swiper.realIndex));
+      const update = (isModified, instant = false) => {
+        if (isModified === lastModState) return;
+        lastModState = isModified;
+        const target = isModified ? presets.modified : presets.default;
+
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        if (instant) {
+          Object.keys(target).forEach((id) => { currentValues[id] = JSON.parse(JSON.stringify(target[id])); });
+          render(currentValues);
           return;
         }
 
-        if (++attempts < MAX_ATTEMPTS) {
-          setTimeout(waitForSwiper, 50);
-        }
-      };
+        const start = JSON.parse(JSON.stringify(currentValues));
+        const startTime = performance.now();
 
-      waitForSwiper();
-    };
+        const step = (now) => {
+          const raw = Math.min(1, (now - startTime) / DURATION);
+          const p = easeInOut(raw);
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', init);
-    } else {
-      init();
-    }
-  })();
-
-  (function () {
-    const initSvgGradients = () => {
-      const svgs = document.querySelectorAll('.hero__svg');
-      if (!svgs.length) return;
-
-      const DURATION = 500;
-
-      const presets = {
-        default: {
-          '#paint0_linear_2053_1213': { x1: -728, y1: -1191.63, x2: -1494.18, y2: -300.773, offsets: [0.29, 1] },
-          '#paint1_linear_2053_1213': { x1: 2283.71, y1: 231.927, x2: 1975.76, y2: -377.776, offsets: [0.29, 1] },
-          '#paint2_linear_2053_1213': { x1: 2277.6, y1: 31.8589, x2: 2183.3, y2: -644.66, offsets: [0.29, 1] },
-          '#paint3_linear_2053_1213': { x1: 0.874827, y1: 515.077, x2: 308.824, y2: 1124.78, offsets: [0.29, 1] },
-        },
-        modified: {
-          '#paint0_linear_2053_1213': { x1: -728, y1: -1191.63, x2: -1295.85, y2: -113.382, offsets: [0, 0.609667] },
-          '#paint1_linear_2053_1213': { x1: 2283.71, y1: 231.927, x2: 1933.76, y2: -159.432, offsets: [0.346154, 1] },
-          '#paint2_linear_2053_1213': { x1: 2277.6, y1: 31.8589, x2: 2183.3, y2: -644.66, offsets: [0.548077, 1] },
-          '#paint3_linear_2053_1213': { x1: 0.869976, y1: 515.077, x2: 366.215, y2: 992.606, offsets: [0.466346, 1] },
-        },
-      };
-
-      const lerp = (start, end, t) => start + (end - start) * t;
-      const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-
-      svgs.forEach((svg) => {
-        let lastState = null;
-        let rafId = null;
-
-        const currentValues = {};
-        const gradNodes = {};
-
-        Object.keys(presets.default).forEach((id) => {
-          const grad = svg.querySelector(id);
-          if (!grad) return;
-          gradNodes[id] = {
-            el: grad,
-            stops: Array.from(grad.querySelectorAll('stop')),
-          };
-          currentValues[id] = JSON.parse(JSON.stringify(presets.default[id]));
-        });
-
-        const renderValues = (values) => {
           Object.keys(gradNodes).forEach((id) => {
-            const { el, stops } = gradNodes[id];
-            const val = values[id];
-
-            el.setAttribute('x1', val.x1.toFixed(4));
-            el.setAttribute('y1', val.y1.toFixed(4));
-            el.setAttribute('x2', val.x2.toFixed(4));
-            el.setAttribute('y2', val.y2.toFixed(4));
-
-            stops.forEach((stop, index) => {
-              if (val.offsets[index] !== undefined) {
-                const offsetNum = Number(val.offsets[index].toFixed(6));
-                stop.setAttribute('offset', String(offsetNum));
-                if (stop.offset && typeof stop.offset.baseVal === 'number') {
-                  stop.offset.baseVal = offsetNum;
-                }
-              }
-            });
+            const s = start[id], e = target[id], c = currentValues[id];
+            c.x1 = lerp(s.x1, e.x1, p);
+            c.y1 = lerp(s.y1, e.y1, p);
+            c.x2 = lerp(s.x2, e.x2, p);
+            c.y2 = lerp(s.y2, e.y2, p);
+            c.offsets = s.offsets.map((so, idx) => lerp(so, e.offsets[idx], p));
           });
+
+          render(currentValues);
+          rafId = raw < 1 ? requestAnimationFrame(step) : null;
         };
 
-        const animateToPreset = (targetPreset, instant = false) => {
-          if (rafId) {
-            cancelAnimationFrame(rafId);
-            rafId = null;
-          }
+        rafId = requestAnimationFrame(step);
+      };
 
-          if (instant) {
-            Object.keys(targetPreset).forEach((id) => {
-              currentValues[id] = JSON.parse(JSON.stringify(targetPreset[id]));
-            });
-            renderValues(currentValues);
-            return;
-          }
+      return { svg, update };
+    });
 
-          const startValues = JSON.parse(JSON.stringify(currentValues));
-          const startTime = performance.now();
+    let activeTheme = null;
+    let attempts = 0;
 
-          const step = (now) => {
-            const rawProgress = Math.min(1, (now - startTime) / DURATION);
-            const progress = easeInOut(rawProgress);
+    const applyTheme = (realIndex, instant = false) => {
+      const nextTheme = THEMES[realIndex] ?? FALLBACK;
+      const isModified = nextTheme === 'class-darkblue' || nextTheme === 'class-gta';
 
-            Object.keys(gradNodes).forEach((id) => {
-              const start = startValues[id];
-              const end = targetPreset[id];
-              const curr = currentValues[id];
-
-              curr.x1 = lerp(start.x1, end.x1, progress);
-              curr.y1 = lerp(start.y1, end.y1, progress);
-              curr.x2 = lerp(start.x2, end.x2, progress);
-              curr.y2 = lerp(start.y2, end.y2, progress);
-
-              curr.offsets = start.offsets.map((sOffset, idx) =>
-                lerp(sOffset, end.offsets[idx], progress)
-              );
-            });
-
-            renderValues(currentValues);
-
-            if (rawProgress < 1) {
-              rafId = requestAnimationFrame(step);
-            } else {
-              rafId = null;
-            }
-          };
-
-          rafId = requestAnimationFrame(step);
-        };
-
-        const checkClassState = (instant = false) => {
-          const hasBlue = svg.classList.contains('class-blue');
-          const hasModified =
-            svg.classList.contains('class-darkblue') || svg.classList.contains('class-gta');
-
-          const isModified = !hasBlue && hasModified;
-
-          if (isModified === lastState) return;
-          lastState = isModified;
-
-          animateToPreset(isModified ? presets.modified : presets.default, instant);
-        };
-
-        checkClassState(true);
-
-        const observer = new MutationObserver(() => checkClassState(false));
-        observer.observe(svg, {
-          attributes: true,
-          attributeFilter: ['class'],
-        });
+      controllers.forEach(({ svg, update }) => {
+        if (nextTheme !== activeTheme) {
+          if (activeTheme) svg.classList.remove(activeTheme);
+          else svg.classList.remove(...THEMES);
+          svg.classList.add(nextTheme);
+        }
+        update(isModified, instant);
       });
+
+      activeTheme = nextTheme;
     };
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initSvgGradients);
-    } else {
-      initSvgGradients();
-    }
+    const waitForSwiper = () => {
+      if (swiperEl.swiper) {
+        applyTheme(swiperEl.swiper.realIndex, true);
+        swiperEl.swiper.on('slideChange', () => applyTheme(swiperEl.swiper.realIndex, false));
+        return;
+      }
+      if (++attempts < 60) setTimeout(waitForSwiper, 50);
+    };
+
+    waitForSwiper();
   })();
 
   /**
@@ -2087,7 +2093,7 @@ document.addEventListener('DOMContentLoaded', () => {
         nextSelector: '.novelty-button-next',
         highlight: false,
         swiperOptions: {
-          slidesPerGroup: 1,
+          slidesPerGroup: 2,
           slidesPerView: 2,
           spaceBetween: 8,
           speed: 500,
@@ -2129,7 +2135,7 @@ document.addEventListener('DOMContentLoaded', () => {
           navigation: false,
           breakpoints: {
             601: {
-              slidesPerGroup: 1,
+              slidesPerGroup: 6,
               slidesPerView: 6,
               spaceBetween: 20,
               pagination: {
@@ -2149,7 +2155,7 @@ document.addEventListener('DOMContentLoaded', () => {
         nextSelector: '.blog-button-next',
         highlight: false,
         swiperOptions: {
-          slidesPerGroup: 1,
+          slidesPerGroup: 2,
           slidesPerView: 2,
           spaceBetween: 8,
           speed: 500,
@@ -2190,7 +2196,7 @@ document.addEventListener('DOMContentLoaded', () => {
           navigation: false,
           breakpoints: {
             601: {
-              slidesPerGroup: 1,
+              slidesPerGroup: 4,
               slidesPerView: 4,
               spaceBetween: 20,
               pagination: {
@@ -2287,7 +2293,7 @@ document.addEventListener('DOMContentLoaded', () => {
         nextSelector: '.topsellers-button-next',
         highlight: false,
         swiperOptions: {
-          slidesPerGroup: 1,
+          slidesPerGroup: 2,
           slidesPerView: 2,
           spaceBetween: 8,
           speed: 500,
@@ -2329,7 +2335,7 @@ document.addEventListener('DOMContentLoaded', () => {
           navigation: false,
           breakpoints: {
             601: {
-              slidesPerGroup: 1,
+              slidesPerGroup: 6,
               slidesPerView: 6,
               spaceBetween: 20,
               pagination: {
@@ -2349,7 +2355,7 @@ document.addEventListener('DOMContentLoaded', () => {
         nextSelector: '.similar-button-next',
         highlight: false,
         swiperOptions: {
-          slidesPerGroup: 1,
+          slidesPerGroup: 2,
           slidesPerView: 2,
           spaceBetween: 8,
           speed: 500,
@@ -2391,7 +2397,7 @@ document.addEventListener('DOMContentLoaded', () => {
           navigation: false,
           breakpoints: {
             601: {
-              slidesPerGroup: 1,
+              slidesPerGroup: 6,
               slidesPerView: 6,
               spaceBetween: 20,
               pagination: {
@@ -2411,7 +2417,7 @@ document.addEventListener('DOMContentLoaded', () => {
         nextSelector: '.recommended-button-next',
         highlight: false,
         swiperOptions: {
-          slidesPerGroup: 1,
+          slidesPerGroup: 2,
           slidesPerView: 2,
           spaceBetween: 8,
           speed: 500,
@@ -2453,7 +2459,7 @@ document.addEventListener('DOMContentLoaded', () => {
           navigation: false,
           breakpoints: {
             601: {
-              slidesPerGroup: 1,
+              slidesPerGroup: 6,
               slidesPerView: 6,
               spaceBetween: 20,
               pagination: {
@@ -2471,10 +2477,11 @@ document.addEventListener('DOMContentLoaded', () => {
         sliderSelector: '.reviews__slider',
         prevSelector: '.reviews-button-prev',
         nextSelector: '.reviews-button-next',
+        autoSlidesView: true,
         highlight: false,
         swiperOptions: {
           slidesPerGroup: 1,
-          slidesPerView: 1.5,
+          slidesPerView: 'auto',
           spaceBetween: 8,
           speed: 500,
           grabCursor: true,
@@ -2483,7 +2490,7 @@ document.addEventListener('DOMContentLoaded', () => {
           resistance: true,
           resistanceRatio: 0.4,
           centeredSlides: false,
-          centeredSlidesBounds: true,
+          centeredSlidesBounds: false,
           simulateTouch: true,
           direction: 'horizontal',
           touchStartPreventDefault: true,
@@ -2516,16 +2523,9 @@ document.addEventListener('DOMContentLoaded', () => {
           navigation: false,
           breakpoints: {
             601: {
-              slidesPerGroup: 1,
+              slidesPerGroup: 4,
               slidesPerView: 4,
               spaceBetween: 20,
-              pagination: {
-                el: '.swiper-pagination',
-                clickable: true,
-                renderBullet: function (index, className) {
-                  return `<span class="${className}" data-index="${index}"></span>`;
-                }
-              },
             },
           },
         },
@@ -2618,7 +2618,7 @@ document.addEventListener('DOMContentLoaded', () => {
           spaceBetween: 0,
           speed: 1000,
           grabCursor: true,
-          loop: false,
+          loop: true,
           touchRatio: 1.6,
           resistance: true,
           resistanceRatio: 0.4,
@@ -2717,41 +2717,70 @@ document.addEventListener('DOMContentLoaded', () => {
       // }
 
       if (swiperOptions.pagination && swiperOptions.pagination.el) {
-        const VISIBLE_BULLETS = 7; // В ширину 20.3rem помещается 7 буллетов по 2.9rem
-        const CENTER_INDEX = Math.floor(VISIBLE_BULLETS / 2); // Центр на 4-м буллете (индекс 3)
+        const VISIBLE_BULLETS = 7;
+        const CENTER_INDEX = Math.floor(VISIBLE_BULLETS / 2);
+
+        const paginationEl = swiper.pagination?.el;
+
+        if (paginationEl) {
+          paginationEl.addEventListener('click', (e) => {
+            const bullet = e.target.closest('.swiper-pagination-bullet');
+            if (!bullet) return;
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            const bullets = Array.from(paginationEl.querySelectorAll('.swiper-pagination-bullet'));
+            const bulletIndex = bullets.indexOf(bullet);
+            if (bulletIndex === -1) return;
+
+            const group = swiper.params.slidesPerGroup || 1;
+            const targetIndex = Math.min(bulletIndex * group, swiper.slides.length - 1);
+
+            // Временно отключаем freeMode на момент программного перехода, чтобы Swiper не игнорировал slideTo
+            const wasFreeMode = swiper.params.freeMode && swiper.params.freeMode.enabled;
+            if (wasFreeMode) {
+              swiper.params.freeMode.enabled = false;
+            }
+
+            swiper.slideTo(targetIndex, swiper.params.speed || 500);
+
+            if (wasFreeMode) {
+              setTimeout(() => {
+                if (swiper && !swiper.destroyed && swiper.params.freeMode) {
+                  swiper.params.freeMode.enabled = true;
+                }
+              }, (swiper.params.speed || 500) + 20);
+            }
+          }, true);
+        }
 
         const updateBulletsPosition = () => {
-          const paginationEl = swiper.pagination?.el;
-          if (!paginationEl) return;
+          const el = swiper.pagination?.el;
+          if (!el) return;
 
-          const bullets = Array.from(
-            paginationEl.querySelectorAll('.swiper-pagination-bullet')
-          );
+          const bullets = Array.from(el.querySelectorAll('.swiper-pagination-bullet'));
           const totalBullets = bullets.length;
 
-          // Если буллетов 7 или меньше - центрируем их и не двигаем
           if (totalBullets <= VISIBLE_BULLETS) {
-            paginationEl.classList.add('is-short');
+            el.classList.add('is-short');
             bullets.forEach((bullet) => {
               bullet.style.transform = 'translateX(0px)';
             });
             return;
           }
 
-          paginationEl.classList.remove('is-short');
+          el.classList.remove('is-short');
 
-          const activeBullet = paginationEl.querySelector('.swiper-pagination-bullet-active');
+          const activeBullet = el.querySelector('.swiper-pagination-bullet-active');
           if (!activeBullet) return;
 
           const activeIndex = bullets.indexOf(activeBullet);
-          // Точный шаг между соседними буллетами в пикселях
           const stepPx = bullets[1].offsetLeft - bullets[0].offsetLeft;
 
           let shiftIndex = 0;
 
-          // Начинаем сдвигать ленту, когда активный буллет проходит центр (индекс 3)
           if (activeIndex > CENTER_INDEX) {
-            // Останавливаем ленту в конце, чтобы последний буллет прижался ровно к правому краю
             if (activeIndex >= totalBullets - CENTER_INDEX) {
               shiftIndex = totalBullets - VISIBLE_BULLETS;
             } else {
@@ -2771,7 +2800,6 @@ document.addEventListener('DOMContentLoaded', () => {
         swiper.on('transitionEnd', updateBulletsPosition);
         swiper.on('resize', updateBulletsPosition);
 
-        // Вызываем сразу после инициализации слайдера
         updateBulletsPosition();
       }
 
@@ -3167,11 +3195,14 @@ document.addEventListener('DOMContentLoaded', () => {
         // if (prevEl) { prevEl.classList.toggle('swiper-button-disabled', isStart); prevEl.disabled = isStart; }
         // if (nextEl) { nextEl.classList.toggle('swiper-button-disabled', nextBlocked); nextEl.disabled = nextBlocked; }
 
-        prevEl.classList.toggle('swiper-button-disabled', isStart);
-        nextEl.classList.toggle('swiper-button-disabled', nextBlocked);
-
-        prevEl.disabled = isStart;
-        nextEl.disabled = nextBlocked;
+        if (prevEl) {
+          prevEl.classList.toggle('swiper-button-disabled', isStart);
+          prevEl.disabled = isStart;
+        }
+        if (nextEl) {
+          nextEl.classList.toggle('swiper-button-disabled', nextBlocked);
+          nextEl.disabled = nextBlocked;
+        }
       }
 
       function handle(direction) {
@@ -3205,9 +3236,12 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         } else {
           const base = swiper.activeIndex;
+          const group = swiper.params.slidesPerGroup || 1;
+          const stepSlides = steps * group;
+
           const target = direction === 'next'
-            ? Math.min(base + steps, swiper.slides.length - 1)
-            : Math.max(base - steps, 0);
+            ? Math.min(base + stepSlides, swiper.slides.length - 1)
+            : Math.max(base - stepSlides, 0);
           swiper.slideTo(target);
         }
 
@@ -3224,23 +3258,21 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       // Привязываем обработчики кликов
-      nextEl.addEventListener('click', (e) => { e.preventDefault(); handle('next'); });
-      prevEl.addEventListener('click', (e) => { e.preventDefault(); handle('prev'); });
+      if (nextEl) nextEl.addEventListener('click', (e) => { e.preventDefault(); handle('next'); });
+      if (prevEl) prevEl.addEventListener('click', (e) => { e.preventDefault(); handle('prev'); });
 
       // Сброс импульса при таче
       swiper.on('touchStart', resetImpulse);
 
-      // Массив событий для мгновенного обновления состояния кнопок
       const updateEvents = [
         'slideChange',
         'resize',
-        'setTranslate',   // Важно для тачпадов и скролла мыши в реальном времени
-        'transitionEnd',  // Важно для фиксации состояния после инерции (momentum)
-        'reachBeginning', // Гарантия срабатывания на левом краю
-        'reachEnd'        // Гарантия срабатывания на правом краю
+        'setTranslate',
+        'transitionEnd',
+        'reachBeginning',
+        'reachEnd'
       ];
 
-      // Подписываемся на все события сразу
       updateEvents.forEach(event => {
         swiper.on(event, updateDisabled);
       });
@@ -3248,18 +3280,10 @@ document.addEventListener('DOMContentLoaded', () => {
       // Очистка при уничтожении слайдера
       swiper.on('destroy', () => {
         if (decayTimer) clearInterval(decayTimer);
+        decayTimer = null;
         updateEvents.forEach(event => {
           swiper.off(event, updateDisabled);
         });
-      });
-
-      // Первоначальный вызов при инициализации
-      updateDisabled();
-
-
-      swiper.on('destroy', () => {
-        if (decayTimer) clearInterval(decayTimer);
-        decayTimer = null;
       });
 
       updateDisabled();
@@ -4197,7 +4221,6 @@ document.addEventListener('DOMContentLoaded', () => {
       $('html').addClass('ajax--active');
 
       const attr = $(this).data(config.dataAttr);
-      console.log(attr);
       if (!attr) return;
 
       $.get('./ajax/' + attr + '.html', function (data) {
@@ -4382,7 +4405,7 @@ document.addEventListener('DOMContentLoaded', () => {
       handleLenisAttr(modalBlock);
 
       htmlTag.classList.add('modal--open');
-      if (typeof lenis !== 'undefined') lenis.stop();
+      if (window.lenis) window.lenis.stop();
 
       modalBlock.classList.add('is-active');
       modalBlock.style.transition = bezierTransition;
@@ -4400,7 +4423,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Если мы открываем другое окно СРАЗУ, класс modal--open с html убирать НЕ НАДО
       if (!skipReset) {
         htmlTag.classList.remove('modal--open');
-        if (typeof lenis !== 'undefined') lenis.start();
+        if (window.lenis) window.lenis.start();
       }
 
       modalBlock.style.transition = bezierTransition;
@@ -4572,7 +4595,6 @@ document.addEventListener('DOMContentLoaded', () => {
    */
   (function () {
     const formCodeBodys = document.querySelectorAll('.form-code-body');
-    console.log(formCodeBodys);
     if (!formCodeBodys.length) return;
 
     formCodeBodys.forEach(formCodeBody => {
@@ -4650,24 +4672,30 @@ document.addEventListener('DOMContentLoaded', () => {
   /**
    * Инициализация Fancybox
    */
-  Fancybox.bind('[data-fancybox]', {
-    // Отключаем закрытие свайпом вниз
-    dragToClose: false,
-    closeExisting: true,
-    // Отключаем жесты карусели (свайп влево/вправо)
-    Carousel: {
-      Panzoom: {
-        // Отключаем pan (перетаскивание контента)
-        panMode: 'mousemove',
-        // или полностью:
-        // touch: false,
+  if (typeof Fancybox !== 'undefined') {
+    Fancybox.bind('[data-fancybox]', {
+      dragToClose: false,
+      closeExisting: true,
+      Carousel: {
+        Panzoom: {
+          panMode: 'mousemove',
+        },
       },
-    },
-    on: {
-      init: () => lenis.stop(),
-      destroy: () => lenis.start(),
-    },
-  });
+      on: {
+        init: () => {
+          if (window.lenis) window.lenis.stop();
+        },
+        destroy: () => {
+          if (window.lenis) window.lenis.start();
+          const pendingBlock = document.querySelector('.product__block[data-pending-active="true"]');
+          if (pendingBlock) {
+            pendingBlock.classList.add('product__block--active');
+            delete pendingBlock.dataset.pendingActive;
+          }
+        },
+      },
+    });
+  }
 
   window.addEventListener('resize', function () { ScrollTrigger.update() });
 
