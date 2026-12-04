@@ -2983,10 +2983,7 @@ input[type=submit].btn--next i,
   width: 100%;
   max-height: calc(100vh - var(--header-height));
   padding: 1.8rem 5rem 3.6rem 5rem;
-  border-radius: 1.8rem;
   background-color: var(--white-95);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
   overflow-y: auto;
   position: absolute;
   top: calc(100% + 0.1rem);
@@ -3667,6 +3664,7 @@ input[type=submit].btn--next i,
   background-color: var(--body-bg);
   transform: translateX(100%);
   transition: transform 0.3s ease;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;
   max-height: 100dvh;
   overflow-y: auto;
   position: fixed;
@@ -9288,6 +9286,11 @@ canvas {
   .header__search-btn:hover {
     background-color: var(--navy);
     color: var(--cyan);
+  }
+  .header__search-wrap {
+    border-radius: 1.8rem;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
   }
   .header__bar {
     display: block;
