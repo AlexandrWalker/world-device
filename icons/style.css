@@ -1,10 +1,10 @@
 @font-face {
   font-family: 'WDIconFont';
-  src:  url('fonts/WDIconFont.eot?ub581p');
-  src:  url('fonts/WDIconFont.eot?ub581p#iefix') format('embedded-opentype'),
-    url('fonts/WDIconFont.ttf?ub581p') format('truetype'),
-    url('fonts/WDIconFont.woff?ub581p') format('woff'),
-    url('fonts/WDIconFont.svg?ub581p#WDIconFont') format('svg');
+  src:  url('fonts/WDIconFont.eot?1c2yj1');
+  src:  url('fonts/WDIconFont.eot?1c2yj1#iefix') format('embedded-opentype'),
+    url('fonts/WDIconFont.ttf?1c2yj1') format('truetype'),
+    url('fonts/WDIconFont.woff?1c2yj1') format('woff'),
+    url('fonts/WDIconFont.svg?1c2yj1#WDIconFont') format('svg');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -84,150 +84,153 @@
 .icon-date:before {
   content: "\e910";
 }
-.icon-download:before {
+.icon-oblast:before {
   content: "\e911";
 }
-.icon-economy:before {
+.icon-download:before {
   content: "\e912";
 }
-.icon-express:before {
+.icon-economy:before {
   content: "\e913";
 }
-.icon-favorite:before {
+.icon-express:before {
   content: "\e914";
 }
-.icon-filter:before {
+.icon-favorite:before {
   content: "\e915";
 }
-.icon-galochka:before {
+.icon-filter:before {
   content: "\e916";
 }
-.icon-galochka-circle-inside:before {
+.icon-galochka:before {
   content: "\e917";
 }
-.icon-glass-max:before {
+.icon-galochka-circle-inside:before {
   content: "\e918";
 }
-.icon-glass-telegram:before {
+.icon-glass-max:before {
   content: "\e919";
 }
-.icon-google-maps-icon .path1:before {
+.icon-glass-telegram:before {
   content: "\e91a";
+}
+.icon-google-maps-icon .path1:before {
+  content: "\e91b";
   color: rgb(52, 168, 83);
 }
 .icon-google-maps-icon .path2:before {
-  content: "\e91b";
+  content: "\e91c";
   margin-left: -1em;
   color: rgb(251, 188, 4);
 }
 .icon-google-maps-icon .path3:before {
-  content: "\e91c";
+  content: "\e91d";
   margin-left: -1em;
   color: rgb(66, 133, 244);
 }
 .icon-google-maps-icon .path4:before {
-  content: "\e91d";
+  content: "\e91e";
   margin-left: -1em;
   color: rgb(26, 115, 232);
 }
 .icon-google-maps-icon .path5:before {
-  content: "\e91e";
+  content: "\e91f";
   margin-left: -1em;
   color: rgb(234, 67, 53);
 }
 .icon-headphones:before {
-  content: "\e91f";
-}
-.icon-kebab:before {
   content: "\e920";
 }
-.icon-lightning:before {
+.icon-kebab:before {
   content: "\e921";
 }
-.icon-list:before {
+.icon-lightning:before {
   content: "\e922";
 }
-.icon-login:before {
+.icon-list:before {
   content: "\e923";
 }
-.icon-max:before {
+.icon-login:before {
   content: "\e924";
 }
-.icon-nav-chevron-down:before {
+.icon-max:before {
   content: "\e925";
 }
-.icon-nav-max:before {
+.icon-nav-chevron-down:before {
   content: "\e926";
 }
-.icon-nav-phone:before {
+.icon-nav-max:before {
   content: "\e927";
 }
-.icon-nav-telegram:before {
+.icon-nav-phone:before {
   content: "\e928";
 }
-.icon-nav-whatsapp:before {
+.icon-nav-telegram:before {
   content: "\e929";
 }
-.icon-neuron:before {
+.icon-nav-whatsapp:before {
   content: "\e92a";
 }
-.icon-oformlenie:before {
+.icon-neuron:before {
   content: "\e92b";
 }
-.icon-packet:before {
+.icon-oformlenie:before {
   content: "\e92c";
 }
-.icon-pay:before {
+.icon-packet:before {
   content: "\e92d";
 }
-.icon-person:before {
+.icon-pay:before {
   content: "\e92e";
 }
-.icon-rating-star:before {
+.icon-person:before {
   content: "\e92f";
 }
-.icon-scroll-top:before {
+.icon-rating-star:before {
   content: "\e930";
 }
-.icon-search:before {
+.icon-scroll-top:before {
   content: "\e931";
 }
-.icon-security:before {
+.icon-search:before {
   content: "\e932";
 }
-.icon-share:before {
+.icon-security:before {
   content: "\e933";
 }
-.icon-sravnenie:before {
-  content: "\e935";
+.icon-share:before {
+  content: "\e934";
 }
-.icon-t-bank:before {
+.icon-sravnenie:before {
   content: "\e936";
 }
-.icon-telegram:before {
+.icon-t-bank:before {
   content: "\e937";
 }
-.icon-trade-in:before {
+.icon-telegram:before {
   content: "\e938";
 }
-.icon-trash:before {
+.icon-trade-in:before {
   content: "\e939";
 }
-.icon-view:before {
+.icon-trash:before {
   content: "\e93a";
 }
-.icon-whatsapp:before {
+.icon-view:before {
   content: "\e93b";
 }
-.icon-yandex-icon .path1:before {
+.icon-whatsapp:before {
   content: "\e93c";
+}
+.icon-yandex-icon .path1:before {
+  content: "\e93d";
   color: rgb(255, 68, 51);
 }
 .icon-yandex-icon .path2:before {
-  content: "\e93d";
+  content: "\e93e";
   margin-left: -1em;
   color: rgb(255, 255, 255);
 }
 .icon-zoom:before {
-  content: "\e93e";
+  content: "\e93f";
 }
