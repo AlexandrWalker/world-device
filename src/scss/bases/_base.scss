@@ -155,6 +155,17 @@ img {
   -webkit-text-fill-color: transparent;
 }
 
+.grid-col-1 {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1rem;
+
+  @include dosm {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1rem;
+  }
+}
+
 .grid-col-2 {
   display: grid;
   grid-template-columns: repeat(1, 1fr);

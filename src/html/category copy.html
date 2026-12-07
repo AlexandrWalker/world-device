@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru" class="inner-page">
+@@include('blocks/head.html', {"title": "World Devices"})
+
+<body>
+  <div class="wrapper">
+    <!-- Шапка -->
+    @@include('./blocks/header.html')
+    <main id="main" class="main">
+
+      <section class="template">
+        <div class="container">
+          <div class="template__inner">
+
+            <div class="breadcrumbs">
+              <ul>
+                <li>
+                  <a href="/world-device">
+                    <span>
+                      На главную
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <span>
+                    Каталог товаров
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="template__wrapper">
+              <div class="template__title" data-split="lines">
+                <h1>
+                  Каталог товаров
+                </h1>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="category">
+        <div class="container">
+          <div class="category__inner">
+
+            <div class="category__blocks">
+              <a class="category__block js-video-item" href="/world-device/catalog.html">
+                <div class="category__block-cover">
+                  <img src="./../images/temp/category-iphone.svg" alt="">
+                  <video class="js-video" muted playsinline preload="auto">
+                    <source src="./video/iphone.mp4" type="video/mp4">
+                  </video>
+                </div>
+                <div class="category__block-title">
+                  iPhone
+                </div>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <div class="modal__overlay"></div>
+    </main>
+    <!-- Подвал -->
+    @@include('blocks/footer.html')

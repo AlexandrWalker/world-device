@@ -815,11 +815,25 @@
       border-radius: 1.8rem;
     }
 
+    &-head {
+
+      @include dosm {
+
+        &:not(:first-child) {
+          margin-top: 1rem;
+        }
+      }
+    }
+
     &-title {
       font-weight: 700;
-      font-size: 2rem;
+      font-size: 1.4rem;
       line-height: 120%;
       color: var(--navy);
+
+      @include dosm {
+        font-size: 2rem;
+      }
     }
 
     &-items {
@@ -844,6 +858,12 @@
             padding: 1.5rem 1.5rem 1.5rem 4.2rem;
           }
         }
+      }
+
+      &.grid-col-1 {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 1rem;
       }
     }
 
@@ -935,7 +955,12 @@
     &-form {
 
       .form-body {
-        gap: 3rem 2rem;
+        gap: 2rem;
+        margin-bottom: 0 !important;
+
+        &:has(+ .form-mid) {
+          margin-bottom: 2rem !important;
+        }
       }
 
       .form-group:nth-child(4) {

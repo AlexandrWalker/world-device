@@ -4612,6 +4612,30 @@ document.addEventListener('DOMContentLoaded', () => {
     checkAllModalsLenis();
   })();
 
+  (function () {
+    document.addEventListener('click', (event) => {
+      const controlLink = event.target.closest('.js-nav-control');
+
+      if (!controlLink) return;
+
+      const icons = controlLink.querySelectorAll('.catalog__control-link--icons i');
+
+      if (icons.length < 2) return;
+
+      const firstIcon = icons[0];
+      const secondIcon = icons[1];
+      const activeClass = 'nav-is-active';
+
+      if (firstIcon.classList.contains(activeClass)) {
+        firstIcon.classList.remove(activeClass);
+        secondIcon.classList.add(activeClass);
+      } else {
+        secondIcon.classList.remove(activeClass);
+        firstIcon.classList.add(activeClass);
+      }
+    });
+  })();
+
   /**
    * РЕГИСТРАЦИОННЫЙ КОД - ПОШАГОВЫЙ ВВОД
    */
