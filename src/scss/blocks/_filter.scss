@@ -31,7 +31,7 @@
     gap: 1.5rem;
 
     @include dosm {
-      gap: 3rem;
+      gap: 2rem;
     }
   }
 
@@ -40,7 +40,7 @@
     flex-direction: column;
     gap: 0;
 
-    &:has(.filter__head-tag:not(.filter__head-tag--clear)) {
+    &:has(.filter__head-tag:not(.filter__head-tag--clear), .filter__head-nameplates a) {
       gap: 2rem;
 
       .filter__head-tag--clear {
@@ -52,6 +52,55 @@
       font-weight: 700;
       font-size: 2rem;
       line-height: 120%;
+    }
+
+    &-nameplates {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 1rem;
+
+      a {
+        display: flex;
+        align-items: center;
+        padding: 0.5rem 1rem;
+        background-color: var(--nameplates-bg);
+        border-radius: 0.5rem;
+        transition: all 0.3s ease;
+
+        font-weight: 500;
+        font-size: 1.2rem;
+        line-height: 167%;
+        color: var(--nameplates-color);
+        text-align: center;
+        cursor: pointer;
+
+        &:hover {
+          background-color: var(--nameplates-hover-bg);
+          color: var(--nameplates-hover-color);
+        }
+      }
+
+      .nameplates-new {
+        --nameplates-bg: var(--red-10);
+        --nameplates-color: var(--red);
+        --nameplates-hover-bg: var(--red);
+        --nameplates-hover-color: var(--white);
+      }
+
+      .nameplates-special {
+        --nameplates-bg: var(--cyan-10);
+        --nameplates-color: var(--cyan);
+        --nameplates-hover-bg: var(--cyan);
+        --nameplates-hover-color: var(--white);
+      }
+
+      .nameplates-hit {
+        --nameplates-bg: var(--orange-10);
+        --nameplates-color: var(--orange);
+        --nameplates-hover-bg: var(--orange);
+        --nameplates-hover-color: var(--white);
+      }
     }
 
     &-tags {

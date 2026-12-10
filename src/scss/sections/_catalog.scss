@@ -115,6 +115,7 @@
       width: fit-content;
       height: 3.4rem;
       background-color: var(--white);
+      transition: all 0.3s ease;
 
       font-weight: 500;
       font-size: 1.2rem;
@@ -216,14 +217,16 @@
         }
 
         &__container {
-          top: calc(100% + 0.1rem);
+          width: 100%;
           border: 0;
 
-          right: unset;
+          top: calc(100% + 0.1rem);
         }
 
         &__content {
           gap: 1rem;
+          width: 100%;
+          padding: 1.2rem 1.5rem 1.7rem 1.5rem;
           background-color: var(--white);
           backdrop-filter: none;
 

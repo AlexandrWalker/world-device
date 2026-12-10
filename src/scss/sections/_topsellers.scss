@@ -3,4 +3,11 @@
 .topsellers {
 
   &__slider {}
+
+  .general__btns {
+
+    @include sm {
+      display: none;
+    }
+  }
 }
