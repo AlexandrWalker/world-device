@@ -133,11 +133,17 @@
                     </a>
                   </div>
                   <div class="header__contacts-content--wrap">
-                    <p><b>Режим работы</b></p>
+                    <p><b>Адрес:</b></p>
                     <p>
-                      ПН-ПТ: с 10:00 до 20:00
+                      Санкт-Петербург, переулок Ульяны&nbsp;Громовой д.&nbsp;8Б
+                    </p>
+                  </div>
+                  <div class="header__contacts-content--wrap">
+                    <p><b>Режим работы:</b></p>
+                    <p>
+                      Пн-Пт: с 10:00 до 20:00
                       <br>
-                      СБ-ВС: с 11:00 до 19:00
+                      Сб-Вс: с 11:00 до 19:00
                     </p>
                   </div>
                 </div>
@@ -5742,39 +5748,6 @@
                   <i class="icon-chevron-stroke"></i>
                 </div>
               </div>
-              <div class="catalog__control">
-                <div class="catalog__control-filter">
-                  <a class="catalog__control-link" href="javascript:void(0)">
-                    <span>
-                      По умолчанию
-                    </span>
-                  </a>
-                  <div class="catalog__control-link js-nav-control">
-                    <span>
-                      Цена
-                    </span>
-                    <div class="catalog__control-link--icons">
-                      <i class="icon-chevron-stroke"></i>
-                      <i class="icon-chevron-stroke"></i>
-                    </div>
-                  </div>
-                </div>
-                <div class="catalog__control-btns">
-                  <button
-                    class="catalog__control-btn catalog__control-btn--active catalog__control-btn--items border-opacity"
-                    type="button" data-view="grid-view">
-                    <i class="icon-bento"></i>
-                  </button>
-                  <button class="catalog__control-btn catalog__control-btn--list border-opacity" type="button"
-                    data-view="list-view">
-                    <i class="icon-kebab"></i>
-                  </button>
-                  <a class="catalog__control-btn catalog__control-btn--filter border-opacity" type="button"
-                    data-fancybox href="#popup-filter">
-                    <i class="icon-filter"></i>
-                  </a>
-                </div>
-              </div>
             </div>
 
             <div class="catalog__body">
@@ -6269,37 +6242,92 @@
   </form>
 </div>
               <div class="catalog__block grid-view" data-view-change>
-                <div class="sample__tags">
-                  <a class="tags-active" href="/">
-                    iPhone 17 Pro Max
-                  </a>
-                  <a href="/">
-                    iPhone 17 Pro
-                  </a>
-                  <a href="/">
-                    iPhone 17
-                  </a>
-                  <a href="/">
-                    текст в теге
-                  </a>
-                  <a href="/">
-                    текст в теге
-                  </a>
-                  <a href="/">
-                    текст в теге
-                  </a>
-                  <a href="/">
-                    текст в теге
-                  </a>
-                  <a href="/">
-                    текст в теге
-                  </a>
-                  <a href="/">
-                    текст в теге
-                  </a>
-                  <a href="/">
-                    текст в теге
-                  </a>
+                <div class="catalog__wrapper">
+                  <div class="catalog__tags">
+                    <a class="tags-top" href="/">
+                      iPhone 17 Pro Max
+                    </a>
+                    <a class="tags-top tags-active" href="/">
+                      iPhone 17 Pro
+                    </a>
+                    <a class="tags-top" href="/">
+                      iPhone 17
+                    </a>
+                    <a href="/">
+                      текст в теге
+                    </a>
+                    <a href="/">
+                      текст в теге
+                    </a>
+                    <a href="/">
+                      текст в теге
+                    </a>
+                    <a href="/">
+                      текст в теге
+                    </a>
+                    <a href="/">
+                      текст в теге
+                    </a>
+                    <a href="/">
+                      текст в теге
+                    </a>
+                    <a href="/">
+                      текст в теге
+                    </a>
+                  </div>
+                  <div class="catalog__control">
+                    <div class="catalog__control-btns">
+                      <div class="dropdown dropdown--js">
+                        <div class="dropdown__selected dropdown__selected--js">
+                          <input class="dropdown__input dropdown__selected-input--js" type="hidden" value="">
+                          <label class="dropdown__label dropdown__selected-label--js">Сначала популярные</label>
+                          <i class="icon-sort"></i>
+                        </div>
+                        <div class="dropdown__container">
+                          <div class="dropdown__content">
+                            <div class="dropdown__option">
+                              <label class="dropdown__label">
+                                <input class="dropdown__radio" name="trade_model" type="radio" value="Сначала дешевые">
+                                Сначала дешевые
+                              </label>
+                            </div>
+                            <div class="dropdown__option">
+                              <label class="dropdown__label">
+                                <input class="dropdown__radio" name="trade_model" type="radio" value="Сначала дорогие">
+                                Сначала дорогие
+                              </label>
+                            </div>
+                            <div class="dropdown__option">
+                              <label class="dropdown__label">
+                                <input class="dropdown__radio" name="trade_model" type="radio" value="Сначала новые">
+                                Сначала новые
+                              </label>
+                            </div>
+                            <div class="dropdown__option">
+                              <label class="dropdown__label">
+                                <input class="dropdown__radio" name="trade_model" type="radio" value="Сначала популярные">
+                                Сначала популярные
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+                        <input class="dropdown__value" type="hidden">
+                      </div>
+                      <button
+                        class="catalog__control-btn catalog__control-btn--active catalog__control-btn--items border-opacity"
+                        type="button" data-view="grid-view">
+                        <i class="icon-bento"></i>
+                      </button>
+                      <button class="catalog__control-btn catalog__control-btn--list border-opacity" type="button"
+                        data-view="list-view">
+                        <i class="icon-kebab"></i>
+                      </button>
+                      <a class="catalog__control-btn catalog__control-btn--filter border-opacity" type="button"
+                        data-fancybox href="#popup-filter">
+                        <i class="icon-filter"></i>
+                      </a>
+                    </div>
+                  </div>
                 </div>
                 <div class="catalog__items">
                   <div class="card__item out-stock" data-gallery>
@@ -9409,8 +9437,8 @@
     <!-- Подвал -->
     <footer id="footer" class="footer">
   <div class="footer__bg">
-    <video data-src="./video/footer_bg.mp4" autoplay loop muted playsinline
-      preload="metadata" disablePictureInPicture></video>
+    <video data-src="./video/footer_bg.mp4" autoplay loop muted playsinline preload="metadata"
+      disablePictureInPicture></video>
   </div>
   <div class="container">
     <div class="footer__inner">
@@ -9479,7 +9507,7 @@
                   </li>
                   <li>
                     <a href="/world-device/faq.html">
-                      Вопрос-ответ
+                      FAQ
                     </a>
                   </li>
                   <li>
@@ -9499,7 +9527,9 @@
           <div class="footer__menu-item accordion-item">
             <div class="footer__menu-head accordion-head">
               <div class="footer__menu-title">
-                Служба поддержки
+                <a href="/world-device/service-center.html">
+                  Служба поддержки
+                </a>
               </div>
               <i class="icon-nav-chevron-down accordion-icon"></i>
             </div>
@@ -9533,7 +9563,9 @@
           <div class="footer__menu-item accordion-item">
             <div class="footer__menu-head accordion-head">
               <div class="footer__menu-title">
-                Популярные категории
+                <a href="/world-device/">
+                  Популярные категории
+                </a>
               </div>
               <i class="icon-nav-chevron-down accordion-icon"></i>
             </div>
@@ -9627,8 +9659,9 @@
             </div>
             <div class="footer__info-body">
               <div class="footer__info-text">
-                ПН-ПТ: с 10:00 до 20:00 <br>
-                СБ-ВС: с 11:00 до 19:00
+                Пн-Пт: с 10:00 до 20:00
+                <br>
+                Сб-Вс: с 11:00 до 19:00
               </div>
             </div>
           </div>
@@ -9737,18 +9770,27 @@
   </div>
 </div>
 <!-- Плашка кнопок -->
-<div class="purchase">
-  <div class="purchase__inner">
-    <div class="purchase__body">
-      <button class="btn btn--blue" data-fancybox href="#popup-product" data-notice="notice-cart">
-        В корзину
-      </button>
-      <a class="btn btn--blue-light" href="/">
-        Быстрый заказ
-      </a>
-      <a class="btn btn--cyan" href="/">
-        Купить в кредит
-      </a>
+<div id="product-purchase" class="purchase">
+  <div class="container">
+    <div class="purchase__inner">
+      <div class="purchase__body">
+        <div class="purchase__content">
+          <div class="purchase__img">
+            <img src="./images/temp/card-item-2-1.png" alt="">
+          </div>
+          <div class="purchase__wrap">
+            <p>
+              Итого:
+            </p>
+            <span>
+              11 162 480 ₽
+            </span>
+          </div>
+        </div>
+        <button class="btn btn--blue" data-fancybox href="#popup-product" data-notice="notice-cart">
+          В корзину
+        </button>
+      </div>
     </div>
   </div>
 </div>

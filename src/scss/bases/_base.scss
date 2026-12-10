@@ -210,6 +210,18 @@ img {
   }
 }
 
+.grid-col-4 {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1.5rem;
+
+  @include dosm {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+}
+
 .check {
   display: flex;
   justify-content: center;

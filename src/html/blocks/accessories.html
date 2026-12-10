@@ -1,0 +1,57 @@
+<section class="recommended">
+  <div class="container">
+    <div class="recommended__inner general__content">
+
+      <div class="general__head">
+        <div class="general__title" data-split="lines">
+          <h2>
+            @@title
+          </h2>
+        </div>
+        <div class="general__wrap">
+          <div class="general__tabs">
+            <button class="general__tab is-active" type="button">
+              Чехлы
+            </button>
+            <button class="general__tab" type="button">
+              Защитные стекла
+            </button>
+            <button class="general__tab" type="button">
+              Наушники
+            </button>
+            <button class="general__tab" type="button">
+              Защитные пленки
+            </button>
+            <button class="general__tab" type="button">
+              Бамперы
+            </button>
+          </div>
+          <div class="general__btns">
+            <a class="btn" href="/world-device/catalog.html">
+              Все аксессуары
+              <i class="icon-arrow-circle-inside"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="general__body">
+        <div class="swiper swiper-side-block recommended__slider">
+          <div class="swiper-wrapper">
+            @@loop('./../elements/card-slide-item.html', './data/topsellers-card-slide-items.json')
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+        <div class="general__button">
+          <div class="swiper-button-prev recommended-button-prev">
+            <i class="icon-chevron-big"></i>
+          </div>
+          <div class="swiper-button-next recommended-button-next">
+            <i class="icon-chevron-big"></i>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

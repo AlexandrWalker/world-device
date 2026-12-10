@@ -2,14 +2,48 @@
 
 .author-page {
 
-  .article {
+  &.article-2-page {
 
-    &__head {
-      margin-bottom: 0;
+    .article {
+
+      &__head {
+
+        @include dosm {
+          margin-bottom: 0;
+        }
+      }
+
+      &__cover {
+
+        @include dosm {
+          height: 53.2rem;
+        }
+      }
     }
+  }
+
+  .article {
 
     &__wrapper {
       gap: 2rem;
+
+      @include sm {
+        margin-bottom: 2rem;
+      }
+    }
+
+    &__cover {
+
+      @include sm {
+        margin-bottom: 0;
+      }
+    }
+
+    &__nav {
+
+      @include sm {
+        margin-top: 0;
+      }
     }
   }
 

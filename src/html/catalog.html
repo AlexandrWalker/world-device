@@ -238,75 +238,97 @@
                   <i class="icon-chevron-stroke"></i>
                 </div>
               </div>
-              <div class="catalog__control">
-                <div class="catalog__control-filter">
-                  <a class="catalog__control-link" href="javascript:void(0)">
-                    <span>
-                      По умолчанию
-                    </span>
-                  </a>
-                  <div class="catalog__control-link js-nav-control">
-                    <span>
-                      Цена
-                    </span>
-                    <div class="catalog__control-link--icons">
-                      <i class="icon-chevron-stroke"></i>
-                      <i class="icon-chevron-stroke"></i>
-                    </div>
-                  </div>
-                </div>
-                <div class="catalog__control-btns">
-                  <button
-                    class="catalog__control-btn catalog__control-btn--active catalog__control-btn--items border-opacity"
-                    type="button" data-view="grid-view">
-                    <i class="icon-bento"></i>
-                  </button>
-                  <button class="catalog__control-btn catalog__control-btn--list border-opacity" type="button"
-                    data-view="list-view">
-                    <i class="icon-kebab"></i>
-                  </button>
-                  <a class="catalog__control-btn catalog__control-btn--filter border-opacity" type="button"
-                    data-fancybox href="#popup-filter">
-                    <i class="icon-filter"></i>
-                  </a>
-                </div>
-              </div>
             </div>
 
             <div class="catalog__body">
               @@include('./blocks/filter.html')
               <div class="catalog__block grid-view" data-view-change>
-                <div class="sample__tags">
-                  <a class="tags-active" href="/">
-                    iPhone 17 Pro Max
-                  </a>
-                  <a href="/">
-                    iPhone 17 Pro
-                  </a>
-                  <a href="/">
-                    iPhone 17
-                  </a>
-                  <a href="/">
-                    текст в теге
-                  </a>
-                  <a href="/">
-                    текст в теге
-                  </a>
-                  <a href="/">
-                    текст в теге
-                  </a>
-                  <a href="/">
-                    текст в теге
-                  </a>
-                  <a href="/">
-                    текст в теге
-                  </a>
-                  <a href="/">
-                    текст в теге
-                  </a>
-                  <a href="/">
-                    текст в теге
-                  </a>
+                <div class="catalog__wrapper">
+                  <div class="catalog__tags">
+                    <a class="tags-top" href="/">
+                      iPhone 17 Pro Max
+                    </a>
+                    <a class="tags-top tags-active" href="/">
+                      iPhone 17 Pro
+                    </a>
+                    <a class="tags-top" href="/">
+                      iPhone 17
+                    </a>
+                    <a href="/">
+                      текст в теге
+                    </a>
+                    <a href="/">
+                      текст в теге
+                    </a>
+                    <a href="/">
+                      текст в теге
+                    </a>
+                    <a href="/">
+                      текст в теге
+                    </a>
+                    <a href="/">
+                      текст в теге
+                    </a>
+                    <a href="/">
+                      текст в теге
+                    </a>
+                    <a href="/">
+                      текст в теге
+                    </a>
+                  </div>
+                  <div class="catalog__control">
+                    <div class="catalog__control-btns">
+                      <div class="dropdown dropdown--js">
+                        <div class="dropdown__selected dropdown__selected--js">
+                          <input class="dropdown__input dropdown__selected-input--js" type="hidden" value="">
+                          <label class="dropdown__label dropdown__selected-label--js">Сначала популярные</label>
+                          <i class="icon-sort"></i>
+                        </div>
+                        <div class="dropdown__container">
+                          <div class="dropdown__content">
+                            <div class="dropdown__option">
+                              <label class="dropdown__label">
+                                <input class="dropdown__radio" name="trade_model" type="radio" value="Сначала дешевые">
+                                Сначала дешевые
+                              </label>
+                            </div>
+                            <div class="dropdown__option">
+                              <label class="dropdown__label">
+                                <input class="dropdown__radio" name="trade_model" type="radio" value="Сначала дорогие">
+                                Сначала дорогие
+                              </label>
+                            </div>
+                            <div class="dropdown__option">
+                              <label class="dropdown__label">
+                                <input class="dropdown__radio" name="trade_model" type="radio" value="Сначала новые">
+                                Сначала новые
+                              </label>
+                            </div>
+                            <div class="dropdown__option">
+                              <label class="dropdown__label">
+                                <input class="dropdown__radio" name="trade_model" type="radio" value="Сначала популярные">
+                                Сначала популярные
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+                        <input class="dropdown__value" type="hidden">
+                      </div>
+                      <button
+                        class="catalog__control-btn catalog__control-btn--active catalog__control-btn--items border-opacity"
+                        type="button" data-view="grid-view">
+                        <i class="icon-bento"></i>
+                      </button>
+                      <button class="catalog__control-btn catalog__control-btn--list border-opacity" type="button"
+                        data-view="list-view">
+                        <i class="icon-kebab"></i>
+                      </button>
+                      <a class="catalog__control-btn catalog__control-btn--filter border-opacity" type="button"
+                        data-fancybox href="#popup-filter">
+                        <i class="icon-filter"></i>
+                      </a>
+                    </div>
+                  </div>
                 </div>
                 <div class="catalog__items">
                   @@loop('./elements/card-item.html', './data/card-slide-items.json')

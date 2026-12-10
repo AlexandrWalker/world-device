@@ -24,4 +24,71 @@
       font-size: 1.2rem;
     }
   }
+
+  &.article-2-page {
+
+    .article {
+
+      &__head {
+
+        @include dosm {
+          margin-bottom: 0;
+        }
+      }
+
+      &__cover {
+
+        @include dosm {
+          height: 53.2rem;
+        }
+      }
+    }
+  }
+
+  .article {
+
+    &__content {
+
+      ul {
+        --list-dot-color: var(--navy);
+      }
+
+      p {
+        color: var(--navy);
+
+        a {
+          color: var(--red);
+          text-decoration: underline;
+
+          b {
+            color: var(--red);
+          }
+
+          &::after {
+            display: none;
+          }
+        }
+
+        &:has(+img) {
+          margin-bottom: 3rem;
+
+          @include dosm {
+            margin-bottom: 4rem;
+          }
+        }
+      }
+
+      img {
+        width: 28.9rem !important;
+        height: 28.9rem !important;
+        overflow: hidden;
+        border-radius: 1.8rem;
+        padding-top: 0;
+
+        @include sm {
+          border-radius: 1.2rem;
+        }
+      }
+    }
+  }
 }

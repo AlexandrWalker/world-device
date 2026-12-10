@@ -133,11 +133,17 @@
                     </a>
                   </div>
                   <div class="header__contacts-content--wrap">
-                    <p><b>Режим работы</b></p>
+                    <p><b>Адрес:</b></p>
                     <p>
-                      ПН-ПТ: с 10:00 до 20:00
+                      Санкт-Петербург, переулок Ульяны&nbsp;Громовой д.&nbsp;8Б
+                    </p>
+                  </div>
+                  <div class="header__contacts-content--wrap">
+                    <p><b>Режим работы:</b></p>
+                    <p>
+                      Пн-Пт: с 10:00 до 20:00
                       <br>
-                      СБ-ВС: с 11:00 до 19:00
+                      Сб-Вс: с 11:00 до 19:00
                     </p>
                   </div>
                 </div>
@@ -5784,7 +5790,62 @@
                 <div class="trade__block-form">
                   <form action="#">
                     <div class="form-inner">
-                      <div class="form-body grid-col-3">
+                      <div class="form-body grid-col-4">
+                        <div class="form-group">
+                          <div class="form-label">
+                            <span>
+                              Тип устройства:
+                            </span>
+                            <div class="dropdown dropdown--js">
+                              <div class="dropdown__selected dropdown__selected--js">
+                                <input class="dropdown__input dropdown__selected-input--js" type="text" value=""
+                                  required>
+                                <label class="dropdown__label dropdown__selected-label--js">Выбрать</label>
+                                <i class="icon-chevron-stroke"></i>
+                              </div>
+                              <div class="dropdown__container">
+                                <div class="dropdown__content">
+                                  <div class="dropdown__option">
+                                    <label class="dropdown__label dropdown__label--first">
+                                      <input class="dropdown__radio" name="trade_type" type="radio" value="Выбрать"
+                                        data-city="Выбрать">
+                                      Выбрать
+                                    </label>
+                                  </div>
+                                  <div class="dropdown__option">
+                                    <label class="dropdown__label">
+                                      <input class="dropdown__radio" name="trade_type" type="radio"
+                                        value="iPhone 17 Pro" data-city="iPhone17Pro">
+                                      iPhone 17 Pro
+                                    </label>
+                                  </div>
+                                  <div class="dropdown__option">
+                                    <label class="dropdown__label">
+                                      <input class="dropdown__radio" name="trade_type" type="radio"
+                                        value="iPhone 17 Pro Max" data-city="iPhone17ProMax">
+                                      iPhone 17 Pro Max
+                                    </label>
+                                  </div>
+                                  <div class="dropdown__option">
+                                    <label class="dropdown__label">
+                                      <input class="dropdown__radio" name="trade_type" type="radio"
+                                        value="iPhone 16 Pro" data-city="iPhone16Pro">
+                                      iPhone 16 Pro
+                                    </label>
+                                  </div>
+                                  <div class="dropdown__option">
+                                    <label class="dropdown__label">
+                                      <input class="dropdown__radio" name="trade_type" type="radio"
+                                        value="iPhone 16 Pro Max" data-city="iPhone16ProMax">
+                                      iPhone 16 Pro Max
+                                    </label>
+                                  </div>
+                                </div>
+                              </div>
+                              <input class="dropdown__value" type="hidden">
+                            </div>
+                          </div>
+                        </div>
                         <div class="form-group">
                           <div class="form-label">
                             <span>
@@ -6287,9 +6348,9 @@
                       <div class="contacts__item-body">
                         <div class="contacts__item-text">
                           <p>
-                            ПН-ПТ: с 10:00 до 20:00
+                            Пн-Пт: с 10:00 до 20:00
                             <br>
-                            СБ-ВС: с 11:00 до 19:00
+                            Сб-Вс: с 11:00 до 19:00
                           </p>
                         </div>
                       </div>
@@ -6495,8 +6556,8 @@
     <!-- Подвал -->
     <footer id="footer" class="footer">
   <div class="footer__bg">
-    <video data-src="./video/footer_bg.mp4" autoplay loop muted playsinline
-      preload="metadata" disablePictureInPicture></video>
+    <video data-src="./video/footer_bg.mp4" autoplay loop muted playsinline preload="metadata"
+      disablePictureInPicture></video>
   </div>
   <div class="container">
     <div class="footer__inner">
@@ -6565,7 +6626,7 @@
                   </li>
                   <li>
                     <a href="/world-device/faq.html">
-                      Вопрос-ответ
+                      FAQ
                     </a>
                   </li>
                   <li>
@@ -6585,7 +6646,9 @@
           <div class="footer__menu-item accordion-item">
             <div class="footer__menu-head accordion-head">
               <div class="footer__menu-title">
-                Служба поддержки
+                <a href="/world-device/service-center.html">
+                  Служба поддержки
+                </a>
               </div>
               <i class="icon-nav-chevron-down accordion-icon"></i>
             </div>
@@ -6619,7 +6682,9 @@
           <div class="footer__menu-item accordion-item">
             <div class="footer__menu-head accordion-head">
               <div class="footer__menu-title">
-                Популярные категории
+                <a href="/world-device/">
+                  Популярные категории
+                </a>
               </div>
               <i class="icon-nav-chevron-down accordion-icon"></i>
             </div>
@@ -6713,8 +6778,9 @@
             </div>
             <div class="footer__info-body">
               <div class="footer__info-text">
-                ПН-ПТ: с 10:00 до 20:00 <br>
-                СБ-ВС: с 11:00 до 19:00
+                Пн-Пт: с 10:00 до 20:00
+                <br>
+                Сб-Вс: с 11:00 до 19:00
               </div>
             </div>
           </div>
@@ -6823,18 +6889,27 @@
   </div>
 </div>
 <!-- Плашка кнопок -->
-<div class="purchase">
-  <div class="purchase__inner">
-    <div class="purchase__body">
-      <button class="btn btn--blue" data-fancybox href="#popup-product" data-notice="notice-cart">
-        В корзину
-      </button>
-      <a class="btn btn--blue-light" href="/">
-        Быстрый заказ
-      </a>
-      <a class="btn btn--cyan" href="/">
-        Купить в кредит
-      </a>
+<div id="product-purchase" class="purchase">
+  <div class="container">
+    <div class="purchase__inner">
+      <div class="purchase__body">
+        <div class="purchase__content">
+          <div class="purchase__img">
+            <img src="./images/temp/card-item-2-1.png" alt="">
+          </div>
+          <div class="purchase__wrap">
+            <p>
+              Итого:
+            </p>
+            <span>
+              11 162 480 ₽
+            </span>
+          </div>
+        </div>
+        <button class="btn btn--blue" data-fancybox href="#popup-product" data-notice="notice-cart">
+          В корзину
+        </button>
+      </div>
     </div>
   </div>
 </div>

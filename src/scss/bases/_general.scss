@@ -21,6 +21,54 @@
 
     position: relative;
     z-index: 2;
+
+    &:has(.general__wrap) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2.4rem;
+    }
+  }
+
+  &__wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+
+    .btn {
+      --btn-height: 4.5rem;
+    }
+
+    .general {
+
+      &__tabs {
+        margin-bottom: 0;
+
+        @include sm {
+          flex-wrap: nowrap;
+          overflow-y: auto;
+
+          margin: 0 calc(var(--container-padding)*-1);
+          padding: 0 var(--container-padding);
+        }
+
+        &::-webkit-scrollbar {
+          display: none;
+          width: 0;
+          height: 0;
+          padding: 0;
+          margin: 0;
+        }
+      }
+
+      &__btns {
+
+        @include sm {
+          display: none;
+        }
+      }
+    }
   }
 
   &__body {
@@ -207,6 +255,7 @@
     line-height: 120%;
     text-align: center;
     color: var(--navy);
+    white-space: nowrap;
 
     &.is-active {
       background-color: var(--blue);

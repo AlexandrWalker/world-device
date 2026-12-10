@@ -3595,6 +3595,46 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   })();
 
+  /**
+   * Раскрытие скрытых тегов в каталоге (показ первых 7 + кнопка "Ещё")
+   */
+  (function () {
+    const tagsContainers = document.querySelectorAll('.catalog__tags');
+    if (!tagsContainers.length) return;
+
+    const VISIBLE_LIMIT = 7; // Жесткий лимит в 7 видимых тегов
+
+    tagsContainers.forEach((container) => {
+      const allTags = Array.from(container.querySelectorAll('a'));
+
+      // Если тегов 7 или меньше — ничего не скрываем и кнопку не создаем
+      if (allTags.length <= VISIBLE_LIMIT) return;
+
+      // Скрываем все теги, начиная с 8-го (индекс 7 и выше)
+      allTags.forEach((tag, index) => {
+        if (index >= VISIBLE_LIMIT) {
+          tag.classList.add('is-hidden');
+        }
+      });
+
+      // Создаем кнопку с вашим классом tags-more
+      const moreBtn = document.createElement('button');
+      moreBtn.type = 'button';
+      moreBtn.className = 'tags-more';
+      moreBtn.textContent = 'Ещё';
+
+      // Вставляем кнопку сразу после 7-го тега
+      allTags[VISIBLE_LIMIT - 1].after(moreBtn);
+
+      // При клике показываем все скрытые теги и удаляем кнопку
+      moreBtn.addEventListener('click', () => {
+        allTags.forEach((tag) => tag.classList.remove('is-hidden'));
+        moreBtn.remove();
+      });
+    });
+  })();
+
+
   (function () {
     const navContainer = document.querySelector('.proizvod__nav');
     if (!navContainer) return;
@@ -4212,6 +4252,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initObserver();
     mobileQuery.addEventListener('change', initObserver);
+  })();
+
+  /**
+   * Показ плавающей панели покупки (purchase) только ПОСЛЕ прокрутки product__block вверх
+   */
+  (function () {
+    // 1. Проверяем, что мы на странице товара
+    if (!document.documentElement.classList.contains('product-page')) return;
+
+    const targetBlock = document.querySelector('.product__block');
+    const purchasePanel = document.getElementById('product-purchase');
+
+    if (!targetBlock || !purchasePanel) return;
+
+    // Если есть фиксированная шапка, укажите её высоту в пикселях (иначе оставьте 0)
+    const headerOffset = 0;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        // Проверяем два условия одновременно:
+        // 1. Блок сейчас НЕ в зоне видимости (!entry.isIntersecting)
+        // 2. Нижний край блока ушёл выше верхнего края экрана (boundingClientRect.bottom <= headerOffset)
+        const isScrolledPast = !entry.isIntersecting && entry.boundingClientRect.bottom <= headerOffset;
+
+        purchasePanel.classList.toggle('purchase--visible', isScrolledPast);
+      });
+    }, {
+      root: null,
+      rootMargin: `-${headerOffset}px 0px 0px 0px`,
+      threshold: 0
+    });
+
+    observer.observe(targetBlock);
   })();
 
   /**

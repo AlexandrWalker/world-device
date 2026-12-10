@@ -48,6 +48,7 @@
 
       &-body {
         gap: 2rem;
+        background-color: var(--white);
 
         @include dosm {
           gap: 5rem;
@@ -57,6 +58,13 @@
 
       &-title {
         font-weight: 700;
+      }
+
+      &-cover {
+
+        img {
+          height: 100% !important;
+        }
       }
 
       &-btn {
