@@ -1,10 +1,10 @@
 @font-face {
   font-family: 'WDIconFont';
-  src:  url('fonts/WDIconFont.eot?1c2yj1');
-  src:  url('fonts/WDIconFont.eot?1c2yj1#iefix') format('embedded-opentype'),
-    url('fonts/WDIconFont.ttf?1c2yj1') format('truetype'),
-    url('fonts/WDIconFont.woff?1c2yj1') format('woff'),
-    url('fonts/WDIconFont.svg?1c2yj1#WDIconFont') format('svg');
+  src:  url('fonts/WDIconFont.eot?467ext');
+  src:  url('fonts/WDIconFont.eot?467ext#iefix') format('embedded-opentype'),
+    url('fonts/WDIconFont.ttf?467ext') format('truetype'),
+    url('fonts/WDIconFont.woff?467ext') format('woff'),
+    url('fonts/WDIconFont.svg?467ext#WDIconFont') format('svg');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -84,94 +84,94 @@
 .icon-date:before {
   content: "\e910";
 }
-.icon-oblast:before {
+.icon-download:before {
   content: "\e911";
 }
-.icon-download:before {
+.icon-economy:before {
   content: "\e912";
 }
-.icon-economy:before {
+.icon-express:before {
   content: "\e913";
 }
-.icon-express:before {
+.icon-favorite:before {
   content: "\e914";
 }
-.icon-favorite:before {
+.icon-filter:before {
   content: "\e915";
 }
-.icon-filter:before {
+.icon-galochka:before {
   content: "\e916";
 }
-.icon-galochka:before {
+.icon-galochka-circle-inside:before {
   content: "\e917";
 }
-.icon-galochka-circle-inside:before {
+.icon-glass-max:before {
   content: "\e918";
 }
-.icon-glass-max:before {
+.icon-glass-telegram:before {
   content: "\e919";
 }
-.icon-glass-telegram:before {
-  content: "\e91a";
-}
 .icon-google-maps-icon .path1:before {
-  content: "\e91b";
+  content: "\e91a";
   color: rgb(52, 168, 83);
 }
 .icon-google-maps-icon .path2:before {
-  content: "\e91c";
+  content: "\e91b";
   margin-left: -1em;
   color: rgb(251, 188, 4);
 }
 .icon-google-maps-icon .path3:before {
-  content: "\e91d";
+  content: "\e91c";
   margin-left: -1em;
   color: rgb(66, 133, 244);
 }
 .icon-google-maps-icon .path4:before {
-  content: "\e91e";
+  content: "\e91d";
   margin-left: -1em;
   color: rgb(26, 115, 232);
 }
 .icon-google-maps-icon .path5:before {
-  content: "\e91f";
+  content: "\e91e";
   margin-left: -1em;
   color: rgb(234, 67, 53);
 }
 .icon-headphones:before {
-  content: "\e920";
+  content: "\e91f";
 }
 .icon-kebab:before {
-  content: "\e921";
+  content: "\e920";
 }
 .icon-lightning:before {
-  content: "\e922";
+  content: "\e921";
 }
 .icon-list:before {
-  content: "\e923";
+  content: "\e922";
 }
 .icon-login:before {
-  content: "\e924";
+  content: "\e923";
 }
 .icon-max:before {
-  content: "\e925";
+  content: "\e924";
 }
 .icon-nav-chevron-down:before {
-  content: "\e926";
+  content: "\e925";
 }
 .icon-nav-max:before {
-  content: "\e927";
+  content: "\e926";
 }
 .icon-nav-phone:before {
-  content: "\e928";
+  content: "\e927";
 }
 .icon-nav-telegram:before {
-  content: "\e929";
+  content: "\e928";
 }
 .icon-nav-whatsapp:before {
-  content: "\e92a";
+  content: "\e929";
 }
 .icon-neuron:before {
+  content: "\e92a";
+}
+.icon-oblast:before {
   content: "\e92b";
 }
 .icon-oformlenie:before {
@@ -201,36 +201,39 @@
 .icon-share:before {
   content: "\e934";
 }
-.icon-sravnenie:before {
-  content: "\e936";
+.icon-sort:before {
+  content: "\e935";
 }
-.icon-t-bank:before {
+.icon-sravnenie:before {
   content: "\e937";
 }
-.icon-telegram:before {
+.icon-t-bank:before {
   content: "\e938";
 }
-.icon-trade-in:before {
+.icon-telegram:before {
   content: "\e939";
 }
-.icon-trash:before {
+.icon-trade-in:before {
   content: "\e93a";
 }
-.icon-view:before {
+.icon-trash:before {
   content: "\e93b";
 }
-.icon-whatsapp:before {
+.icon-view:before {
   content: "\e93c";
 }
-.icon-yandex-icon .path1:before {
+.icon-whatsapp:before {
   content: "\e93d";
+}
+.icon-yandex-icon .path1:before {
+  content: "\e93e";
   color: rgb(255, 68, 51);
 }
 .icon-yandex-icon .path2:before {
-  content: "\e93e";
+  content: "\e93f";
   margin-left: -1em;
   color: rgb(255, 255, 255);
 }
 .icon-zoom:before {
-  content: "\e93f";
+  content: "\e940";
 }
