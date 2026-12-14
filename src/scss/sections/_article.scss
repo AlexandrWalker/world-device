@@ -258,7 +258,7 @@
       }
     }
 
-    &:has(.article__text) {
+    &:has(.article__text, .article__cover) {
 
       .article__date {
         margin-bottom: 4rem;

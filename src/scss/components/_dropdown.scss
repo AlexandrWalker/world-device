@@ -126,6 +126,7 @@
       color: var(--black);
       font-weight: 400;
 
+      &.is-selected,
       &:hover {
 
         @include dosm {

@@ -1920,7 +1920,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
           // Настройки появления по очереди
           stagger: {
-            each: 0.2, // задержка 0.2 сек между каждым айтемом
+            each: 0.1, // задержка 0.2 сек между каждым айтемом
             from: "start" // начинаем с первого в DOM
           },
 
@@ -3726,7 +3726,9 @@ document.addEventListener('DOMContentLoaded', () => {
   })();
 
   (function () {
-    const counters = document.querySelectorAll('.quantity-counter');
+    // Защита от повторного запуска скрипта, если файл подключен дважды
+    if (window.__quantityInit) return;
+    window.__quantityInit = true;
 
     const formatQuantity = (num) => {
       const formattedNumber = new Intl.NumberFormat('ru-RU').format(num);
@@ -3734,69 +3736,68 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const parseQuantity = (str) => {
-      // Удаляем всё, кроме цифр
-      const cleanStr = str.replace(/\D/g, '');
+      const cleanStr = String(str).replace(/\D/g, '');
       return parseInt(cleanStr, 10) || 0;
     };
 
-    counters.forEach(counter => {
-      const btnMinus = counter.querySelector('.quantity-btn--minus');
-      const btnPlus = counter.querySelector('.quantity-btn--plus');
-      const input = counter.querySelector('.quantity-input');
+    const updateInput = (input, newValue, isTyping = false) => {
+      if (isTyping) {
+        input.size = Math.max(input.value.length, 1);
+        return;
+      }
 
+      if (newValue < 1) newValue = 0;
+      if (newValue > 1000) newValue = 1000;
+
+      input.value = formatQuantity(newValue);
+      input.size = Math.max(input.value.length, 1);
+    };
+
+    // Первоначальное форматирование всех счётчиков при загрузке
+    document.querySelectorAll('.quantity-counter .quantity-input').forEach((input) => {
+      updateInput(input, parseQuantity(input.value));
+    });
+
+    // Единый обработчик кликов по + и -
+    document.addEventListener('click', (e) => {
+      const btnMinus = e.target.closest('.quantity-btn--minus');
+      const btnPlus = e.target.closest('.quantity-btn--plus');
+      if (!btnMinus && !btnPlus) return;
+
+      const counter = e.target.closest('.quantity-counter');
+      const input = counter?.querySelector('.quantity-input');
       if (!input) return;
 
-      // Главная функция обновления
-      const updateCounter = (newValue, isTyping = false) => {
-        // Если пользователь в процессе ввода, не форматируем жестко, чтобы не мешать писать
-        if (isTyping) {
-          input.size = Math.max(input.value.length, 1);
-          return;
-        }
+      const currentVal = parseQuantity(input.value);
+      const nextVal = btnPlus ? currentVal + 1 : currentVal - 1;
 
-        // Если ввод окончен, проверяем жесткие лимиты
-        if (newValue < 1) newValue = 0;
-        if (newValue > 1000) newValue = 1000;
+      updateInput(input, nextVal);
 
-        input.value = formatQuantity(newValue);
-        input.size = Math.max(input.value.length, 1);
-      };
+      // Генерируем событие change, чтобы бэкенд (если он слушает input) узнал об изменении
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    });
 
-      // 1. Клик по минусу
-      btnMinus.addEventListener('click', () => {
-        const currentVal = parseQuantity(input.value);
-        updateCounter(currentVal - 1);
-      });
+    // Фокус: убираем "шт"
+    document.addEventListener('focusin', (e) => {
+      if (!e.target.classList.contains('quantity-input')) return;
+      const currentVal = parseQuantity(e.target.value);
+      if (currentVal > 0) {
+        e.target.value = currentVal;
+      }
+    });
 
-      // 2. Клик по плюсу
-      btnPlus.addEventListener('click', () => {
-        const currentVal = parseQuantity(input.value);
-        updateCounter(currentVal + 1);
-      });
+    // Ввод цифр
+    document.addEventListener('input', (e) => {
+      if (!e.target.classList.contains('quantity-input')) return;
+      e.target.value = e.target.value.replace(/\D/g, '');
+      updateInput(e.target, null, true);
+    });
 
-      // 3. Событие ФОКУСА: когда пользователь кликает на инпут, убираем "шт", чтобы было удобно стирать цифры
-      input.addEventListener('focus', function () {
-        const currentVal = parseQuantity(this.value);
-        if (currentVal > 0) {
-          this.value = currentVal; // Оставляем только чистые цифры
-        }
-      });
-
-      // 4. Событие ВВОДА: подгоняем ширину на лету, пока пользователь пишет цифры
-      input.addEventListener('input', function () {
-        // Разрешаем вводить только цифры (автоматом стираем буквы, если их вставили)
-        this.value = this.value.replace(/\D/g, '');
-        updateCounter(null, true);
-      });
-
-      // 5. Событие ПОТЕРИ ФОКУСА / ENTER: когда пользователь закончил ввод
-      input.addEventListener('change', function () {
-        const finalValue = parseQuantity(this.value);
-        updateCounter(finalValue);
-      });
-
-      // Первоначальный расчет при загрузке страницы
-      updateCounter(parseQuantity(input.value));
+    // Потеря фокуса / Enter
+    document.addEventListener('change', (e) => {
+      if (!e.target.classList.contains('quantity-input')) return;
+      const finalValue = parseQuantity(e.target.value);
+      updateInput(e.target, finalValue);
     });
   })();
 
@@ -3826,44 +3827,8 @@ document.addEventListener('DOMContentLoaded', () => {
    * Открывается кликом, закрывается кликом вне или выбором опции.
    */
   (function () {
-    document.addEventListener('click', (e) => {
-      const selectedBtn = e.target.closest('.dropdown__selected--js');
-      const currentDropdown = e.target.closest('.dropdown--js');
-      const allDropdowns = document.querySelectorAll('.dropdown--js');
-
-      const radioClick = e.target.closest('.dropdown__radio');
-
-      if (radioClick && radioClick.checked && currentDropdown) {
-        currentDropdown.classList.remove('is-active');
-        return;
-      }
-
-      if (selectedBtn && currentDropdown) {
-        e.stopPropagation();
-
-        allDropdowns.forEach(dropdown => {
-          if (dropdown !== currentDropdown) {
-            dropdown.classList.remove('is-active');
-          }
-        });
-
-        currentDropdown.classList.toggle('is-active');
-        return;
-      }
-
-      allDropdowns.forEach(dropdown => {
-        if (!dropdown.contains(e.target)) {
-          dropdown.classList.remove('is-active');
-        }
-      });
-    });
-
-    document.addEventListener('change', (e) => {
-      if (!e.target.classList.contains('dropdown__radio')) return;
-
-      const radio = e.target;
-      if (!radio.checked) return;
-
+    // Функция обновления состояния конкретного дропдауна по выбранному radio
+    function syncDropdownState(radio) {
       const dropdown = radio.closest('.dropdown--js');
       if (!dropdown) return;
 
@@ -3877,16 +3842,75 @@ document.addEventListener('DOMContentLoaded', () => {
       if (selectedInputJs) selectedInputJs.value = value;
       if (dropdownValue) dropdownValue.value = value;
 
-      dropdown.classList.remove('is-active');
+      // 1. Снимаем активный класс со всех пунктов внутри текущего дропдауна
+      dropdown.querySelectorAll('.is-selected').forEach((el) => {
+        el.classList.remove('is-selected');
+      });
 
-      // Проверяем, находится ли инпут внутри .dropdown__label--first или связан ли с ним
-      const isFirst = radio.closest('.dropdown__label--first') || dropdown.querySelector(`label[for="${radio.id}"].dropdown__label--first`);
-
-      if (isFirst) {
-        dropdown.classList.remove('filled');
-      } else {
-        dropdown.classList.add('filled');
+      // 2. Находим label выбранного radio и добавляем ему класс is-selected
+      const activeLabel =
+        radio.closest('label') || (radio.labels && radio.labels[0]);
+      if (activeLabel) {
+        activeLabel.classList.add('is-selected');
       }
+
+      const isFirst =
+        radio.closest('.dropdown__label--first') ||
+        Array.from(radio.labels || []).some((lbl) =>
+          lbl.classList.contains('dropdown__label--first')
+        );
+
+      dropdown.classList.toggle('filled', !isFirst);
+    }
+
+    // Инициализируем уже отмеченные radio при загрузке страницы
+    document.querySelectorAll('.dropdown--js .dropdown__radio:checked').forEach(syncDropdownState);
+
+    // Используем capture: true, чтобы клики не блокировались модалками и stopPropagation
+    document.addEventListener('click', (e) => {
+      const selectedBtn = e.target.closest('.dropdown__selected--js');
+      const currentDropdown = e.target.closest('.dropdown--js');
+      const allDropdowns = document.querySelectorAll('.dropdown--js');
+
+      const clickedLabel = e.target.closest('label');
+      const radioFromLabel = clickedLabel?.control?.classList.contains('dropdown__radio')
+        ? clickedLabel.control
+        : clickedLabel?.querySelector('.dropdown__radio');
+      const radioClick = e.target.closest('.dropdown__radio') || radioFromLabel;
+
+      if (radioClick && radioClick.checked && currentDropdown) {
+        currentDropdown.classList.remove('is-active');
+        return;
+      }
+
+      if (selectedBtn && currentDropdown) {
+        allDropdowns.forEach((dropdown) => {
+          if (dropdown !== currentDropdown) {
+            dropdown.classList.remove('is-active');
+          }
+        });
+
+        currentDropdown.classList.toggle('is-active');
+        return;
+      }
+
+      allDropdowns.forEach((dropdown) => {
+        if (!dropdown.contains(e.target)) {
+          dropdown.classList.remove('is-active');
+        }
+      });
+    }, true);
+
+    // Обработка изменения выбора
+    document.addEventListener('change', (e) => {
+      if (!e.target.classList.contains('dropdown__radio')) return;
+      if (!e.target.checked) return;
+
+      const dropdown = e.target.closest('.dropdown--js');
+      if (!dropdown) return;
+
+      syncDropdownState(e.target);
+      dropdown.classList.remove('is-active');
     });
   })();
 

@@ -344,6 +344,7 @@
         background-color: var(--white);
         backdrop-filter: none;
 
+        .dropdown__label.is-selected,
         .dropdown__label:hover {
 
           @include dosm {

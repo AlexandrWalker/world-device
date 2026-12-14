@@ -186,6 +186,14 @@
       border-radius: 1.8rem;
     }
 
+    &.article__content {
+      padding-top: 2rem;
+
+      @include dosm {
+        padding-top: 4rem;
+      }
+    }
+
     h2 {
       padding-top: 0;
 
