@@ -2,39 +2,6 @@
 
 .catalog {
 
-  .category {
-
-    &__slider {
-
-      .swiper-button-prev,
-      .swiper-button-next {
-        width: 1.6rem;
-        height: 1.6rem;
-        background-color: transparent;
-        box-shadow: unset;
-
-        color: var(--navy);
-
-        @include sm {
-          display: none;
-        }
-
-        &:hover {
-
-          @include dosm {
-            color: var(--cyan);
-          }
-        }
-
-        i {
-          --font-size: 1.6rem;
-
-          rotate: 90deg;
-        }
-      }
-    }
-  }
-
   &__inner {
     display: flex;
     flex-direction: column;

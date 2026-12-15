@@ -684,11 +684,11 @@
 }
 
 #popup-product {
-  max-width: 77.4rem;
-  padding: 4rem;
+  max-width: 73.4rem;
+  padding: 4rem 2rem 0 2rem;
 
   @include sm {
-    padding: 4rem 1.5rem 0 1.5rem;
+    padding: 3rem 1.5rem 0 1.5rem;
     height: 100%;
     border-radius: 0;
   }
@@ -696,16 +696,16 @@
   .popup {
 
     &__content {
-      gap: 3rem;
-
-      @include sm {
-        gap: 2rem;
-      }
+      gap: 2rem;
     }
 
     &__head {
       padding-bottom: 2rem;
       border-bottom: 0.1rem solid var(--black-10);
+
+      @include dosm {
+        margin-bottom: 1rem;
+      }
 
       @include sm {
         gap: 2rem;
@@ -749,17 +749,16 @@
     &__foot {
       display: flex;
       flex-direction: column;
-      gap: 3rem;
+      gap: 2rem;
       background-color: var(--white);
       border-top: 0.1rem solid var(--black-10);
-      margin-top: -3rem;
-      padding-top: 3rem;
+      margin-top: -2rem;
+      padding: 2rem 0 3rem 0;
 
       position: sticky;
       bottom: 0;
 
       @include sm {
-        gap: 2rem;
         margin-top: -0.5rem;
         padding: 2rem 0;
       }
