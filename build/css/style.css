@@ -6335,16 +6335,15 @@ canvas {
 }
 .catalog__wrapper {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 0 5rem;
+  flex-direction: column-reverse;
+  gap: 1.5rem;
   width: 100%;
 }
 .catalog__tags {
-  display: none;
+  display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.5rem;
   width: 100%;
 }
 .catalog__tags a {
@@ -6353,7 +6352,7 @@ canvas {
   align-items: center;
   border-radius: 0.5rem;
   padding: 0.5rem 1.5rem;
-  min-width: 11.2rem;
+  width: auto;
   height: 3.4rem;
   background-color: var(--black-05);
   font-weight: 500;
@@ -9803,7 +9802,7 @@ canvas {
     grid-column: 1/3;
     padding: 2rem 1rem 3rem 1rem;
     position: sticky;
-    top: 13rem;
+    top: 21.1rem;
   }
   .filter__inner {
     gap: 2rem;
@@ -10373,13 +10372,13 @@ canvas {
     grid-column: 9/13;
     grid-row: 1/3;
     position: sticky;
-    top: 5.2rem;
+    top: 13.2rem;
   }
   .article-2-page .article__wrapper {
     padding-top: 0;
     grid-column: 1/6;
     grid-row: 1/3;
-    top: 13.6rem;
+    top: 21.7rem;
   }
   .guarantee-page .article__wrapper {
     padding-top: 10rem;
@@ -10513,7 +10512,7 @@ canvas {
   }
   .blog .article__side {
     position: sticky;
-    top: 13.6rem;
+    top: 21.7rem;
   }
   .header-fixed .blog .article__side {
     overflow-y: auto;
@@ -10766,7 +10765,7 @@ canvas {
     grid-column: 2/3;
     grid-row: 1/3;
     position: sticky;
-    top: 13rem;
+    top: 21.1rem;
   }
   .cart__side-head {
     margin-bottom: 3rem;
@@ -10787,9 +10786,18 @@ canvas {
   .catalog__head {
     gap: 3rem;
   }
+  .catalog__wrapper {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0 5rem;
+  }
   .catalog__tags {
-    display: flex;
+    gap: 1rem;
     margin-bottom: -1rem;
+  }
+  .catalog__tags a {
+    min-width: 11.2rem;
   }
   .catalog__control-filter {
     gap: 3rem;
@@ -10884,7 +10892,7 @@ canvas {
     text-decoration-skip-ink: none;
   }
   .compare__table thead {
-    top: -19rem;
+    top: -10.9rem;
   }
   .connection .form-body {
     gap: 3rem 2rem;
@@ -11316,7 +11324,7 @@ canvas {
     grid-column: 10/13;
     grid-row: 1/4;
     position: sticky;
-    top: 13rem;
+    top: 21.1rem;
   }
   .product__block {
     gap: 2rem;
@@ -11458,7 +11466,7 @@ canvas {
     border-radius: 1.8rem;
     margin-top: 7.2rem;
     position: sticky;
-    top: 13rem;
+    top: 21.1rem;
   }
   .question__side p {
     font-size: 3rem;
@@ -12461,6 +12469,9 @@ canvas {
   }
   .cart__side-foot .btn {
     --btn-background: var(--navy);
+  }
+  .catalog__tags {
+    padding-right: 2.7rem;
   }
   .catalog__control {
     width: 100%;

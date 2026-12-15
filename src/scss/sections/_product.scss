@@ -745,7 +745,7 @@
       grid-row: 1/4;
 
       position: sticky;
-      top: 13rem;
+      top: calc(13rem + 8.1rem);
     }
 
     &::-webkit-scrollbar {

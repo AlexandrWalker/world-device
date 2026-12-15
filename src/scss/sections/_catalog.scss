@@ -20,22 +20,32 @@
 
   &__wrapper {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 0 5rem;
-    width: 100%;
-  }
-
-  &__tags {
-    display: none;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 1rem;
+    flex-direction: column-reverse;
+    gap: 1.5rem;
     width: 100%;
 
     @include dosm {
-      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0 5rem;
+    }
+  }
+
+  &__tags {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    width: 100%;
+
+    @include dosm {
+      gap: 1rem;
       margin-bottom: -1rem;
+    }
+
+    @include sm {
+      padding-right: 2.7rem;
     }
 
     a {
@@ -44,7 +54,7 @@
       align-items: center;
       border-radius: 0.5rem;
       padding: 0.5rem 1.5rem;
-      min-width: 11.2rem;
+      width: auto;
       height: 3.4rem;
       background-color: var(--black-05);
 
@@ -53,6 +63,10 @@
       line-height: 167%;
       text-align: center;
       color: var(--black);
+
+      @include dosm {
+        min-width: 11.2rem;
+      }
 
       &.tags-top {
         background-color: var(--blue);
