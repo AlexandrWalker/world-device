@@ -723,7 +723,6 @@
 
       @include dosm {
         padding-bottom: 2rem;
-        border-bottom: 0.1rem solid var(--black-10);
       }
     }
 
@@ -751,17 +750,18 @@
       display: flex;
       flex-direction: column;
       gap: 3rem;
+      background-color: var(--white);
+      border-top: 0.1rem solid var(--black-10);
+      margin-top: -3rem;
+      padding-top: 3rem;
+
+      position: sticky;
+      bottom: 0;
 
       @include sm {
         gap: 2rem;
         margin-top: -0.5rem;
-        background-color: var(--white);
-
         padding: 2rem 0;
-        border-top: 0.1rem solid var(--black-10);
-
-        position: sticky;
-        bottom: 0;
       }
     }
   }
