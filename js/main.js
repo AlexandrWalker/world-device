@@ -2554,21 +2554,25 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       {
         sliderSelector: '.category__slider',
-        prevSelector: '.category-button-prev',
-        nextSelector: '.category-button-next',
+        autoSlidesView: true,
+        // prevSelector: '.category-button-prev',
+        // nextSelector: '.category-button-next',
         highlight: false,
         swiperOptions: {
           slidesPerGroup: 1,
-          slidesPerView: 2,
-          spaceBetween: 8,
+          slidesPerView: 'auto',
+          // slidesPerView: 2,
+          spaceBetween: 5,
           speed: 500,
           grabCursor: true,
           loop: false,
           touchRatio: 1.6,
           resistance: true,
-          resistanceRatio: 0.4,
+          resistanceRatio: 0,
+          // resistanceRatio: 0.4,
           centeredSlides: false,
-          centeredSlidesBounds: true,
+          // centeredSlidesBounds: false,
+          // centeredSlidesBounds: true,
           simulateTouch: true,
           direction: 'horizontal',
           touchStartPreventDefault: true,
@@ -2583,7 +2587,8 @@ document.addEventListener('DOMContentLoaded', () => {
             momentumRatio: 0.85,
             momentumVelocityRatio: 1,
             momentumBounce: false,
-            sticky: true,
+            sticky: false,
+            // sticky: true,
           },
           mousewheel: {
             forceToAxis: true,
@@ -2591,13 +2596,6 @@ document.addEventListener('DOMContentLoaded', () => {
             releaseOnEdges: true,
           },
           navigation: false,
-          breakpoints: {
-            601: {
-              slidesPerGroup: 1,
-              slidesPerView: 7,
-              spaceBetween: 10,
-            },
-          },
         },
       },
       {
@@ -2846,20 +2844,62 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     function applyAutoSlidesView(swiperOptions) {
-
+      swiperOptions.centeredSlides = false;
       swiperOptions.centeredSlidesBounds = false;
+      swiperOptions.roundLengths = true;
+      delete swiperOptions.slidesPerGroup;
 
-      if (swiperOptions.freeMode) {
+      if (swiperOptions.freeMode && typeof swiperOptions.freeMode === 'object') {
         swiperOptions.freeMode.sticky = false;
+        swiperOptions.freeMode.momentumBounce = false;
       }
 
       const breakpoints = swiperOptions.breakpoints ?? {};
-      Object.values(breakpoints).forEach(bp => {
+      Object.values(breakpoints).forEach((bp) => {
         if (bp.slidesPerView === 'auto') {
+          bp.centeredSlides = false;
           bp.centeredSlidesBounds = false;
-          if (bp.sticky !== undefined) bp.sticky = false;
+          delete bp.slidesPerGroup;
+          if (bp.freeMode && typeof bp.freeMode === 'object') {
+            bp.freeMode.sticky = false;
+          }
         }
       });
+
+      // Добавляем пересчет при загрузке шрифтов и изменении размеров слайдов
+      const userOn = swiperOptions.on ?? {};
+      const origInit = userOn.init;
+
+      swiperOptions.on = {
+        ...userOn,
+        init(swiper) {
+          if (typeof origInit === 'function') origInit(swiper);
+
+          const safeUpdate = () => {
+            if (!swiper || swiper.destroyed) return;
+            swiper.updateSize();
+            swiper.updateSlides();
+            swiper.updateProgress();
+            swiper.updateSlidesClasses();
+          };
+
+          // Пересчет после загрузки кастомных шрифтов
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(safeUpdate);
+          }
+
+          // Следим за изменением ширины самой ленты и слайдов
+          if (typeof ResizeObserver !== 'undefined' && swiper.wrapperEl) {
+            const ro = new ResizeObserver(() => {
+              requestAnimationFrame(safeUpdate);
+            });
+            ro.observe(swiper.wrapperEl);
+            swiper.slides.forEach((slide) => ro.observe(slide));
+
+            swiper.on('destroy', () => ro.disconnect());
+          }
+        },
+      };
     }
 
     // Проверяет нужен ли edgeTracker для данного слайдера.
@@ -3799,6 +3839,274 @@ document.addEventListener('DOMContentLoaded', () => {
       const finalValue = parseQuantity(e.target.value);
       updateInput(e.target, finalValue);
     });
+  })();
+
+  /**
+   * Управление видимостью фиксированной плашки .category__wrapper
+   * На страницах с section.hero / section.category появляется только после их прокрутки
+   */
+  (function initCategoryWrapperVisibility() {
+    const html = document.documentElement;
+    const categorySection = document.querySelector('section.category');
+    const heroSection = document.querySelector('section.hero');
+
+    // Определяем последний целевой блок на странице (приоритет у section.category, так как он ниже hero)
+    const targetSection = categorySection || heroSection;
+
+    // Если этих секций на странице нет (внутренние страницы) — разрешаем показ сразу при header-fixed
+    if (!targetSection) {
+      html.classList.add('category-bar--visible');
+      return;
+    }
+
+    const updateVisibility = () => {
+      // Учитываем высоту фиксированной шапки (64px на мобилке, ~116px на десктопе)
+      const headerOffset = window.innerWidth <= 600 ? 64 : 116;
+      const rect = targetSection.getBoundingClientRect();
+
+      // Считаем блок пройденным, когда его нижний край ушёл выше нижней границы шапки
+      const isScrolledPast = rect.bottom <= headerOffset;
+
+      html.classList.toggle('category-bar--visible', isScrolledPast);
+
+      // Если пользователь вернулся вверх — закрываем открытые выпадающие списки внутри плашки
+      if (!isScrolledPast) {
+        const wrapper = document.querySelector('.category__wrapper');
+        if (wrapper) {
+          wrapper.querySelector('.category__content')?.classList.remove('is-open');
+          wrapper.querySelectorAll('.is-active').forEach((el) => el.classList.remove('is-active'));
+        }
+      }
+    };
+
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    window.addEventListener('resize', updateVisibility, { passive: true });
+    updateVisibility();
+  })();
+
+  /**
+   * Связь слайдов .category__slider со списками .category__list
+   * Работает на десктопе (> 600px) для мыши и тачпада Mac. На мобилке (<= 600px) — обычные ссылки.
+   */
+  (function initCategoryHoverTabs() {
+    const desktopQuery = window.matchMedia('(min-width: 601px)');
+    const isDesktopViewport = () => desktopQuery.matches;
+
+    let lastIndex = -1;
+    let closeTimer = null;
+    let hoverIntentTimer = null;
+
+    let isPointerDown = false;
+    let isPointerDragging = false;
+    let dragStartX = 0;
+    let lastMouseX = 0;
+    let lastMouseY = 0;
+
+    const HOVER_DELAY_MS = 100;
+
+    const resolveTarget = (slide, slider, content) => {
+      const slides = Array.from(slider.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate)'));
+      const lists = Array.from(content.querySelectorAll('.category__list'));
+
+      const catKey = slide.dataset.category;
+      let targetList = catKey
+        ? lists.find((el) => el.dataset.categoryPanel === catKey)
+        : null;
+
+      const slideIdx = slide.dataset.swiperSlideIndex !== undefined
+        ? Number(slide.dataset.swiperSlideIndex)
+        : slides.indexOf(slide);
+
+      if (!targetList && slideIdx >= 0 && lists[slideIdx]) {
+        targetList = lists[slideIdx];
+      }
+
+      const targetIndex = targetList ? lists.indexOf(targetList) : slideIdx;
+      return { lists, targetList, targetIndex };
+    };
+
+    const closeAllCategories = (wrapper) => {
+      if (!wrapper) return;
+      clearTimeout(hoverIntentTimer);
+      clearTimeout(closeTimer);
+      hoverIntentTimer = null;
+
+      const slider = wrapper.querySelector('.category__slider');
+      const content = wrapper.querySelector('.category__content');
+
+      lastIndex = -1;
+
+      slider?.querySelectorAll('.swiper-slide, .category__item').forEach((el) => {
+        el.classList.remove('is-active');
+      });
+
+      content?.querySelectorAll('.category__list').forEach((list) => {
+        list.classList.remove('is-active', 'from-left', 'from-right');
+      });
+    };
+
+    const activateCategory = (slide) => {
+      if (!isDesktopViewport() || isPointerDragging) return;
+
+      const wrapper = slide.closest('.category__wrapper') || slide.closest('.category') || document;
+      const slider = wrapper.querySelector('.category__slider');
+      const content = wrapper.querySelector('.category__content');
+      if (!slider || !content) return;
+
+      clearTimeout(closeTimer);
+
+      const { lists, targetList, targetIndex } = resolveTarget(slide, slider, content);
+      if (!targetList) return;
+
+      if (targetList.classList.contains('is-active') && slide.classList.contains('is-active')) {
+        return;
+      }
+
+      let dirClass = '';
+      if (lastIndex !== -1 && targetIndex !== lastIndex) {
+        dirClass = targetIndex > lastIndex ? 'from-left' : 'from-right';
+      }
+      lastIndex = targetIndex;
+
+      // 1. Подсвечиваем активный слайд
+      const catKey = slide.dataset.category;
+      slider.querySelectorAll('.swiper-slide').forEach((s) => {
+        const isMatch = catKey ? s.dataset.category === catKey : s === slide;
+        s.classList.toggle('is-active', isMatch);
+        s.querySelector('.category__item')?.classList.toggle('is-active', isMatch);
+      });
+
+      // 2. Скрываем все списки
+      lists.forEach((list) => {
+        list.classList.remove('is-active', 'from-left', 'from-right');
+      });
+
+      // 3. Перезапускаем CSS-анимацию сдвига на нужном списке
+      void targetList.offsetWidth;
+      if (dirClass) targetList.classList.add(dirClass);
+      targetList.classList.add('is-active');
+    };
+
+    const checkSlideUnderCursor = () => {
+      if (!isDesktopViewport()) return;
+      if (!lastMouseX && !lastMouseY) return;
+
+      const elUnderCursor = document.elementFromPoint(lastMouseX, lastMouseY);
+      const slide = elUnderCursor?.closest('.category__slider .swiper-slide');
+      if (slide) {
+        activateCategory(slide);
+      }
+    };
+
+    // Отслеживаем только события мыши/тачпада (pointerType === 'mouse'), тач-касания пальцем игнорируются
+    document.addEventListener('pointermove', (e) => {
+      if (!isDesktopViewport() || e.pointerType !== 'mouse') return;
+
+      lastMouseX = e.clientX;
+      lastMouseY = e.clientY;
+
+      if (!isPointerDown) return;
+
+      if (Math.abs(e.clientX - dragStartX) > 6) {
+        isPointerDragging = true;
+        clearTimeout(hoverIntentTimer);
+      }
+    }, { passive: true, capture: true });
+
+    document.addEventListener('pointerdown', (e) => {
+      if (!isDesktopViewport() || e.pointerType !== 'mouse') return;
+      if (!e.target.closest('.category__slider')) return;
+
+      isPointerDown = true;
+      isPointerDragging = false;
+      dragStartX = e.clientX;
+      lastMouseX = e.clientX;
+      lastMouseY = e.clientY;
+    }, { passive: true, capture: true });
+
+    const endDrag = (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      if (!isPointerDown && !isPointerDragging) return;
+
+      const wasDragging = isPointerDragging;
+      isPointerDown = false;
+
+      if (wasDragging) {
+        setTimeout(() => {
+          isPointerDragging = false;
+          checkSlideUnderCursor();
+        }, 150);
+      } else {
+        isPointerDragging = false;
+      }
+    };
+
+    window.addEventListener('pointerup', endDrag, { passive: true, capture: true });
+    window.addEventListener('pointercancel', endDrag, { passive: true, capture: true });
+
+    // Наведение мышью / тачпадом (только > 600px)
+    document.addEventListener('mouseover', (e) => {
+      if (!isDesktopViewport() || isPointerDragging) return;
+
+      const wrapper = e.target.closest('.category__wrapper');
+      if (wrapper) clearTimeout(closeTimer);
+
+      const slide = e.target.closest('.category__slider .swiper-slide');
+      if (!slide) return;
+
+      if (e.relatedTarget && slide.contains(e.relatedTarget)) return;
+
+      clearTimeout(hoverIntentTimer);
+
+      const isAlreadyOpen = lastIndex !== -1;
+      if (!isAlreadyOpen) {
+        activateCategory(slide);
+      } else {
+        hoverIntentTimer = setTimeout(() => {
+          activateCategory(slide);
+        }, HOVER_DELAY_MS);
+      }
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (!isDesktopViewport()) return;
+
+      const slide = e.target.closest('.category__slider .swiper-slide');
+      if (slide && (!e.relatedTarget || !slide.contains(e.relatedTarget))) {
+        clearTimeout(hoverIntentTimer);
+      }
+
+      const wrapper = e.target.closest('.category__wrapper');
+      if (!wrapper) return;
+
+      if (e.relatedTarget && wrapper.contains(e.relatedTarget)) return;
+
+      closeTimer = setTimeout(() => {
+        closeAllCategories(wrapper);
+      }, 150);
+    });
+
+    // Сброс открытых панелей при переходе на мобильный брейкпоинт (<= 600px)
+    const handleBreakpointChange = (e) => {
+      if (!e.matches) {
+        isPointerDown = false;
+        isPointerDragging = false;
+        document.querySelectorAll('.category__wrapper').forEach(closeAllCategories);
+      }
+    };
+
+    if (desktopQuery.addEventListener) {
+      desktopQuery.addEventListener('change', handleBreakpointChange);
+    } else {
+      desktopQuery.addListener(handleBreakpointChange);
+    }
+
+    // Закрытие при скролле наверх, когда плашка скрывается
+    window.addEventListener('scroll', () => {
+      if (!document.documentElement.classList.contains('header-fixed')) {
+        document.querySelectorAll('.category__wrapper').forEach(closeAllCategories);
+      }
+    }, { passive: true });
   })();
 
   /**
