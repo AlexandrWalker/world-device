@@ -126,12 +126,15 @@
       color: var(--black);
       font-weight: 400;
 
-      &.is-selected,
       &:hover {
 
         @include dosm {
           color: var(--navy);
         }
+      }
+
+      &.is-selected {
+        color: var(--navy);
       }
 
       &--first {

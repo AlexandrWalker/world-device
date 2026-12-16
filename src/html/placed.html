@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru" class="inner-page">
+@@include('blocks/head.html', {"title": "World Devices"})
+
+<body>
+  <div class="wrapper">
+    <!-- Шапка -->
+    @@include('./blocks/header.html')
+    <main id="main" class="main">
+
+      <section class="template">
+        <div class="container">
+          <div class="template__inner">
+
+            <div class="breadcrumbs">
+              <ul>
+                <li>
+                  <a href="/world-device">
+                    <span>
+                      На главную
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <span>
+                    Заказ оформлен
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="template__wrapper">
+              <div class="template__title" data-split="lines">
+                <h1>
+                  Заказ оформлен
+                </h1>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="placed">
+        <div class="container">
+          <div class="placed__inner">
+
+            <div class="placed__head">
+              <div class="placed__head-left">
+                <div>Заказ <span id="articul">№320932909</span></div> от 15 декабря 2026 года <button data-copy-target="#articul" type="button"><i class="icon-copy"></i></button>
+              </div>
+              <div class="placed__head-right">
+                Вы заказали <span>3 товара</span> на сумму <span>62 480 ₽</span>
+              </div>
+            </div>
+            <div class="placed__body">
+              <div class="placed__items">
+                <div class="placed__item">
+                  <div class="placed__item-head">
+                    <div class="placed__item-img">
+                      <img src="./../images/temp/cart-cover-2.png" alt="">
+                    </div>
+                  </div>
+                  <div class="placed__item-body">
+                    <div class="placed__item-name">
+                      <a href="/world-device/product.html">
+                        Ноутбук Apple MacBook Pro 16 2026 (M5 Pro, 18C CPU, 20C GPU, 48GB, 1TB SSD) Space Black MGEC4
+                      </a>
+                    </div>
+                    <div class="placed__item-count">
+                      1 шт
+                    </div>
+                    <div class="placed__item-price">
+                      62 480 ₽
+                    </div>
+                  </div>
+                </div>
+                <div class="placed__item">
+                  <div class="placed__item-head">
+                    <div class="placed__item-img">
+                      <img src="./../images/temp/cart-cover-1.png" alt="">
+                    </div>
+                  </div>
+                  <div class="placed__item-body">
+                    <div class="placed__item-name">
+                      <a href="/world-device/product.html">
+                        Apple iPhone 17 Pro Max, 512 ГБ, «Оранжевый»
+                      </a>
+                    </div>
+                    <div class="placed__item-count">
+                      1 шт
+                    </div>
+                    <div class="placed__item-price">
+                      62 480 ₽
+                    </div>
+                  </div>
+                </div>
+                <div class="placed__item">
+                  <div class="placed__item-head">
+                    <div class="placed__item-img">
+                      <img src="./../images/temp/card-item-2-1.png" alt="">
+                    </div>
+                  </div>
+                  <div class="placed__item-body">
+                    <div class="placed__item-name">
+                      <a href="/world-device/product.html">
+                        Apple iPhone 17 Pro Max, 512 ГБ, «Оранжевый»
+                      </a>
+                    </div>
+                    <div class="placed__item-count">
+                      1 шт
+                    </div>
+                    <div class="placed__item-price">
+                      62 480 ₽
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="placed__info">
+                <div class="placed__info-item">
+                  <div class="placed__info-head">
+                    Получатель
+                  </div>
+                  <div class="placed__info-body">
+                    <p>Иван Петров</p>
+                    <p>+7 (123) 456-78-90</p>
+                    <p>ivan@pochta.ru</p>
+                  </div>
+                </div>
+                <div class="placed__info-item">
+                  <div class="placed__info-head">
+                    Способ получения
+                  </div>
+                  <div class="placed__info-body">
+                    <p>Самовывоз</p>
+                    <p>Александровской Фермы пр., 1</p>
+                  </div>
+                </div>
+                <div class="placed__info-item">
+                  <div class="placed__info-head">
+                    Оплата
+                  </div>
+                  <div class="placed__info-body">
+                    <p>Наличный расчет</p>
+                  </div>
+                </div>
+              </div>
+              <div class="placed__notice">
+                <div class="placed__notice-text">
+                  В ближайшее время на ваш номер будет отправлено SMS-сообщение с информацией о статусе вашего заказа.
+                  Уважаемые Покупатели, бронь действительна только на текущий день.
+                </div>
+                <div class="placed__notice-btns">
+                  <a class="placed__notice-btn btn" href="/">
+                    Отменить или изменить заказ
+                  </a>
+                  <a class="btn btn--green" href="/">
+                    Продолжить покупки
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <div class="modal__overlay"></div>
+    </main>
+    <!-- Подвал -->
+    @@include('blocks/footer.html')

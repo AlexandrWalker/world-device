@@ -41,10 +41,6 @@
       border-radius: 1.8rem;
     }
 
-    .product & {
-      // color: var(--black-50);
-    }
-
     &:hover {
 
       @include dosm {

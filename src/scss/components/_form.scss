@@ -33,7 +33,7 @@
       width: 100%;
 
       font-weight: 400;
-      font-size: 1.2rem;
+      font-size: 1rem;
       line-height: 100%;
       color: var(--red);
 
@@ -42,6 +42,7 @@
       left: 0;
 
       @include dosm {
+        font-size: 1.2rem;
         // top: calc(100% - 0.5rem);
       }
     }
@@ -58,6 +59,7 @@
     position: relative;
 
     &.has-error {
+      margin-bottom: 1.5rem;
 
       &::after {
         display: block;

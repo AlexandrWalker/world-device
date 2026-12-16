@@ -234,13 +234,6 @@
       background-color: var(--navy-05);
       transition: all 0.3s ease;
 
-      // &:hover {
-
-      //   @include dosm {
-      //     background-color: var(--blue-2-05);
-      //   }
-      // }
-
       .trade__block-request & {
         flex-direction: column;
         align-items: flex-start;
@@ -273,6 +266,10 @@
           .trade__block-item--title {
             color: var(--white);
           }
+
+          .trade__block-item--status div {
+            color: var(--cyan);
+          }
         }
       }
 
@@ -290,6 +287,10 @@
 
         .trade__block-item--title {
           color: var(--white);
+        }
+
+        .trade__block-item--status div {
+          color: var(--cyan);
         }
       }
 
@@ -315,14 +316,26 @@
       }
 
       &--status {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
         transition: all 0.3s ease;
 
-        font-weight: 400;
+        font-weight: 500;
         font-size: 1.2rem;
         line-height: 143%;
 
         @include dosm {
+          flex-direction: row;
+          align-items: center;
+          gap: 1.5rem;
+
           font-size: 1.4rem;
+        }
+
+        div {
+          font-weight: 400;
+          color: var(--black-50);
         }
       }
 

@@ -149,10 +149,32 @@ html.modal--open {
       margin: 0;
     }
 
+    .dropdown__selected {
+
+      @include sm {
+        border: 0.1rem solid rgba(10, 60, 135, 0.1);
+      }
+    }
+
+    .favorite__body {
+
+      @include sm {
+        z-index: 1;
+      }
+    }
+
     .favorite__items {
 
       @include dosm {
         grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .favorite__inner,
+    .trade__blocks {
+
+      .cabinet__title {
+        margin-bottom: -2rem;
       }
     }
   }

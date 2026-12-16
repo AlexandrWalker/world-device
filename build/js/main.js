@@ -43,7 +43,8 @@ document.addEventListener('DOMContentLoaded', () => {
       lenis.scrollTo(target, {
         // offset: -60,
         // offset: -150,
-        offset: -190,
+        // offset: -190,
+        offset: -220,
         duration: 1.5,
       });
     }
@@ -4617,6 +4618,75 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     observer.observe(targetBlock);
+  })();
+
+  (function () {
+    'use strict';
+
+    function copyToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+
+      return new Promise(function (resolve, reject) {
+        var textArea = document.createElement('textarea');
+        textArea.value = text;
+
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-9999px';
+        textArea.style.top = '0';
+        textArea.setAttribute('readonly', '');
+
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        textArea.setSelectionRange(0, 99999);
+
+        try {
+          var successful = document.execCommand('copy');
+          document.body.removeChild(textArea);
+          if (successful) {
+            resolve();
+          } else {
+            reject(new Error('Не удалось выполнить execCommand'));
+          }
+        } catch (err) {
+          document.body.removeChild(textArea);
+          reject(err);
+        }
+      });
+    }
+
+    document.addEventListener('click', function (event) {
+      var button = event.target.closest('[data-copy-target]');
+      if (!button) return;
+
+      var selector = button.getAttribute('data-copy-target');
+      if (!selector) return;
+
+      var targetElement = document.querySelector(selector);
+      if (!targetElement) return;
+
+      var rawText = typeof targetElement.value !== 'undefined'
+        ? targetElement.value
+        : (targetElement.innerText || targetElement.textContent);
+
+      var textToCopy = (rawText || '').trim();
+      if (!textToCopy) return;
+
+      copyToClipboard(textToCopy)
+        .then(function () {
+          button.classList.add('is-copied');
+
+          clearTimeout(button._copyTimeout);
+          button._copyTimeout = setTimeout(function () {
+            button.classList.remove('is-copied');
+          }, 2000);
+        })
+        .catch(function (err) {
+          console.warn('Ошибка копирования в буфер:', err);
+        });
+    });
   })();
 
   /**

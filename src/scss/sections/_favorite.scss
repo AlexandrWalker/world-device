@@ -2,6 +2,16 @@
 
 .favorite {
 
+  .catalog {
+
+    &__control {
+
+      @include dosm {
+        justify-content: flex-end;
+      }
+    }
+  }
+
   &__inner {
     display: flex;
     flex-direction: column;

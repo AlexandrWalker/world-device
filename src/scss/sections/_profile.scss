@@ -71,12 +71,14 @@
       font-weight: 400;
       font-size: 1.6rem;
       line-height: 120%;
+      color: var(--navy);
 
-      @include dosm {
-        font-size: 2rem;
+      span {
+        color: var(--black);
       }
 
       &--link {
+        color: var(--black);
 
         &:hover {
 
@@ -85,6 +87,16 @@
             text-decoration: underline;
           }
         }
+      }
+    }
+
+    &-address {
+      font-weight: 400;
+      font-size: 1.6rem;
+      line-height: 120%;
+
+      @include dosm {
+        font-size: 2rem;
       }
     }
 
@@ -105,15 +117,30 @@
 
     &-body {
 
-      .form-body {
-        margin-bottom: 2rem;
+      .form {
 
-        @include dosm {
-          margin-bottom: 3rem;
+        &-body {
+          margin-bottom: 2rem;
+
+          @include dosm {
+            margin-bottom: 3rem;
+          }
+
+          @include sm {
+            gap: 1.5rem;
+          }
         }
 
-        @include sm {
-          gap: 1.5rem;
+        &-foot {
+
+          &__btns {
+
+            .btn {
+              --btn-height: 3.4rem;
+              --btn-padding-x: 1.5rem;
+              font-size: 1.2rem;
+            }
+          }
         }
       }
     }

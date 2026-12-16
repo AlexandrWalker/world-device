@@ -46,20 +46,43 @@
           <div class="favorite__inner">
 
             <div class="catalog__control">
-              <div class="catalog__control-filter">
-                <a class="catalog__control-link" href="javascript:void(0)">
-                  <span>
-                    По умолчанию
-                  </span>
-                </a>
-                <a class="catalog__control-link" href="javascript:void(0)">
-                  <span>
-                    Цена
-                  </span>
-                  <i class="icon-arrow-up-stroke"></i>
-                </a>
-              </div>
               <div class="catalog__control-btns">
+                <div class="dropdown dropdown--js">
+                  <div class="dropdown__selected dropdown__selected--js">
+                    <input class="dropdown__input dropdown__selected-input--js" type="hidden" value="">
+                    <label class="dropdown__label dropdown__selected-label--js">Сначала популярные</label>
+                    <i class="icon-sort"></i>
+                  </div>
+                  <div class="dropdown__container">
+                    <div class="dropdown__content">
+                      <div class="dropdown__option">
+                        <label class="dropdown__label">
+                          <input class="dropdown__radio" name="trade_model" type="radio" value="Сначала дешевые">
+                          Сначала дешевые
+                        </label>
+                      </div>
+                      <div class="dropdown__option">
+                        <label class="dropdown__label">
+                          <input class="dropdown__radio" name="trade_model" type="radio" value="Сначала дорогие">
+                          Сначала дорогие
+                        </label>
+                      </div>
+                      <div class="dropdown__option">
+                        <label class="dropdown__label">
+                          <input class="dropdown__radio" name="trade_model" type="radio" value="Сначала новые">
+                          Сначала новые
+                        </label>
+                      </div>
+                      <div class="dropdown__option">
+                        <label class="dropdown__label">
+                          <input class="dropdown__radio" name="trade_model" type="radio" value="Сначала популярные">
+                          Сначала популярные
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <input class="dropdown__value" type="hidden">
+                </div>
                 <button
                   class="catalog__control-btn catalog__control-btn--active catalog__control-btn--items border-opacity"
                   type="button" data-view="grid-view">
@@ -88,7 +111,7 @@
 
       @@include('./blocks/blog.html', {"title": "Блог"})
 
-<div class="modal__overlay"></div>
+      <div class="modal__overlay"></div>
     </main>
     <!-- Подвал -->
     @@include('blocks/footer.html')

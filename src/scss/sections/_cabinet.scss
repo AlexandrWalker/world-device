@@ -30,7 +30,7 @@
       grid-column: 1/4;
 
       position: sticky;
-      top: 13.6rem;
+      top: calc(13.6rem + 8.1rem);
     }
 
     &-items {
