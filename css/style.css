@@ -4521,7 +4521,7 @@ canvas {
   position: fixed;
   right: 1.2rem;
   bottom: 15rem;
-  z-index: 30;
+  z-index: 800;
 }
 .scroll-top--visible {
   pointer-events: all;
