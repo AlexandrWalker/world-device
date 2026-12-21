@@ -12,7 +12,7 @@
   z-index: 800;
 
   @include dosm {
-    top: calc(75% + 20rem);
+    top: calc(75% + 11rem);
     right: 3.3rem;
     bottom: unset;
     transform: translateY(-50%);

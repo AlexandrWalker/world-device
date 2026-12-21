@@ -4392,6 +4392,9 @@ canvas {
   height: auto;
 }
 .purchase__inner {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
   width: 100%;
   padding: 0;
 }
@@ -10490,13 +10493,13 @@ canvas {
   }
   .purchase {
     --container-width: 188rem;
-    --container-padding: 2rem;
+    --container-padding: 3.3rem;
   }
   .purchase {
     bottom: -3rem;
   }
   .purchase--visible {
-    bottom: calc(1.5rem + env(safe-area-inset-bottom));
+    bottom: calc(4rem + env(safe-area-inset-bottom));
   }
   .purchase__body {
     gap: 2rem;
@@ -10510,7 +10513,7 @@ canvas {
     display: none;
   }
   .scroll-top {
-    top: calc(75% + 20rem);
+    top: calc(75% + 11rem);
     right: 3.3rem;
     bottom: unset;
     transform: translateY(-50%);
@@ -10524,7 +10527,7 @@ canvas {
   }
   .social {
     transform: translateY(-50%);
-    top: 75%;
+    top: 69%;
     bottom: unset;
     right: 3.3rem;
   }
@@ -11756,7 +11759,7 @@ canvas {
   .product__side {
     gap: 1rem;
     grid-column: 10/13;
-    grid-row: 1/2;
+    grid-row: 1/5;
     position: sticky;
     top: 21.1rem;
     z-index: 2;
