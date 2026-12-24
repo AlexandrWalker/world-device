@@ -233,6 +233,7 @@
       border-radius: 0.9rem;
       background-color: var(--navy-05);
       transition: all 0.3s ease;
+      cursor: default;
 
       .trade__block-request & {
         flex-direction: column;

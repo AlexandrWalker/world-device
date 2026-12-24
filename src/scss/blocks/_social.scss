@@ -8,17 +8,17 @@
   pointer-events: none;
 
   position: fixed;
-  bottom: 19.4rem;
   right: 1.2rem;
+  bottom: calc(7.8rem + env(safe-area-inset-bottom) + 7.6rem + 3.4rem + 2rem);
   z-index: 20;
 
   @include dosm {
-    transform: translateY(-50%);
+    // transform: translateY(-50%);
 
     // top: 75%;
-    top: 69%;
-    bottom: unset;
+    // top: 69%;
     right: 3.3rem;
+    bottom: calc(4rem + env(safe-area-inset-bottom) + 6.8rem + 5.4rem + 4rem);
   }
 
   &.active {

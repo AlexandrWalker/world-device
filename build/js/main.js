@@ -1941,6 +1941,234 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   })();
 
+  (function () {
+    const uslugiItems = document.querySelector('.uslugi__items');
+    if (!uslugiItems || typeof gsap === 'undefined') return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add('(min-width: 600px)', () => {
+      const cards = uslugiItems.querySelectorAll('.uslugi__item');
+      let isInViewport = false;
+      let isIntroDone = false;
+
+      // Хранилище для чистой остановки парения 1-й карточки
+      let floatTweens = [];
+      let isCard1Hovered = false;
+      let resumeTimer = null;
+
+      const stopFloating = () => {
+        if (resumeTimer) {
+          resumeTimer.kill();
+          resumeTimer = null;
+        }
+        floatTweens.forEach(t => t.kill());
+        floatTweens = [];
+      };
+
+      const startFloating = () => {
+        if (!isInViewport || !isIntroDone || isCard1Hovered) return;
+        stopFloating();
+
+        const img1 = cards[0]?.querySelector('.uslugi__item-img--1-1');
+        const img2 = cards[0]?.querySelector('.uslugi__item-img--1-2');
+        if (!img1 || !img2) return;
+
+        // Легкое GPU-парение без лишних прослоек quickTo
+        floatTweens.push(
+          gsap.to(img1, {
+            y: -8,
+            rotation: -43.5,
+            duration: 2.6,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut'
+          }),
+          gsap.to(img2, {
+            y: 6,
+            rotation: -61.5,
+            duration: 3.1,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut'
+          })
+        );
+      };
+
+      // Контроль видимости блока: останавливаем фоновую анимацию, когда блок вне экрана
+      ScrollTrigger.create({
+        trigger: uslugiItems,
+        start: 'top bottom',
+        end: 'bottom top',
+        onEnter: () => {
+          isInViewport = true;
+          startFloating();
+        },
+        onEnterBack: () => {
+          isInViewport = true;
+          startFloating();
+        },
+        onLeave: () => {
+          isInViewport = false;
+          stopFloating();
+        },
+        onLeaveBack: () => {
+          isInViewport = false;
+          stopFloating();
+        }
+      });
+
+      // Инициализация интерактивного отталкивания с rAF-троттлингом
+      const initHover = () => {
+        isIntroDone = true;
+        startFloating();
+
+        // === 1-Я КАРТОЧКА ===
+        if (cards[0]) {
+          const card1 = cards[0];
+          const img1 = card1.querySelector('.uslugi__item-img--1-1');
+          const img2 = card1.querySelector('.uslugi__item-img--1-2');
+
+          if (img1 && img2) {
+            gsap.set([img1, img2], { force3D: true });
+
+            const xTo1 = gsap.quickTo(img1, 'x', { duration: 0.8, ease: 'power2.out' });
+            const yTo1 = gsap.quickTo(img1, 'y', { duration: 0.8, ease: 'power2.out' });
+            const rotTo1 = gsap.quickTo(img1, 'rotation', { duration: 0.9, ease: 'power2.out' });
+
+            const xTo2 = gsap.quickTo(img2, 'x', { duration: 0.95, ease: 'power2.out' });
+            const yTo2 = gsap.quickTo(img2, 'y', { duration: 0.95, ease: 'power2.out' });
+            const rotTo2 = gsap.quickTo(img2, 'rotation', { duration: 1.05, ease: 'power2.out' });
+
+            let rect = null;
+            let rafPending = false;
+            let lastEvent = null;
+
+            card1.addEventListener('mouseenter', () => {
+              isCard1Hovered = true;
+              rect = card1.getBoundingClientRect();
+              stopFloating();
+            });
+
+            card1.addEventListener('mousemove', (e) => {
+              lastEvent = e;
+              if (rafPending) return;
+              rafPending = true;
+
+              requestAnimationFrame(() => {
+                rafPending = false;
+                if (!isCard1Hovered || !lastEvent) return;
+                if (!rect) rect = card1.getBoundingClientRect();
+
+                const normX = ((lastEvent.clientX - rect.left) / rect.width - 0.5) * 2;
+                const normY = ((lastEvent.clientY - rect.top) / rect.height - 0.5) * 2;
+
+                xTo1(-normX * 26);
+                yTo1(-normY * 26);
+                rotTo1(-42 - normX * 4);
+
+                xTo2(-normX * 14);
+                yTo2(-normY * 14);
+                rotTo2(-64 + normX * 4);
+              });
+            }, { passive: true });
+
+            card1.addEventListener('mouseleave', () => {
+              isCard1Hovered = false;
+              rect = null;
+              lastEvent = null;
+
+              xTo1(0);
+              yTo1(0);
+              rotTo1(-45);
+
+              xTo2(0);
+              yTo2(0);
+              rotTo2(-60);
+
+              resumeTimer = gsap.delayedCall(0.85, startFloating);
+            });
+          }
+        }
+
+        // === 2-Я И 3-Я КАРТОЧКИ ===
+        const otherCards = [
+          { card: cards[1], selector: '.uslugi__item-img--2', strength: 22, baseRot: 0, rotFactor: 2.5 },
+          { card: cards[2], selector: '.uslugi__item-img--3', strength: 22, baseRot: -27.42, rotFactor: 3 }
+        ];
+
+        otherCards.forEach(({ card, selector, strength, baseRot, rotFactor }) => {
+          if (!card) return;
+          const img = card.querySelector(selector);
+          if (!img) return;
+
+          gsap.set(img, { force3D: true });
+
+          const xTo = gsap.quickTo(img, 'x', { duration: 0.85, ease: 'power2.out' });
+          const yTo = gsap.quickTo(img, 'y', { duration: 0.85, ease: 'power2.out' });
+          const rotTo = gsap.quickTo(img, 'rotation', { duration: 0.95, ease: 'power2.out' });
+
+          let rect = null;
+          let rafPending = false;
+          let lastEvent = null;
+
+          card.addEventListener('mouseenter', () => {
+            rect = card.getBoundingClientRect();
+          });
+
+          card.addEventListener('mousemove', (e) => {
+            lastEvent = e;
+            if (rafPending) return;
+            rafPending = true;
+
+            requestAnimationFrame(() => {
+              rafPending = false;
+              if (!rect || !lastEvent) return;
+
+              const normX = ((lastEvent.clientX - rect.left) / rect.width - 0.5) * 2;
+              const normY = ((lastEvent.clientY - rect.top) / rect.height - 0.5) * 2;
+
+              xTo(-normX * strength);
+              yTo(-normY * strength);
+              rotTo(baseRot - normX * rotFactor);
+            });
+          }, { passive: true });
+
+          card.addEventListener('mouseleave', () => {
+            rect = null;
+            lastEvent = null;
+            xTo(0);
+            yTo(0);
+            rotTo(baseRot);
+          });
+        });
+      };
+
+      // === СТАРТОВОЕ ПОЯВЛЕНИЕ ===
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: uslugiItems,
+          start: 'top 90%',
+          once: true
+        },
+        onComplete: initHover
+      });
+
+      tl.from('.uslugi__item-img--1-2', {
+        x: 60, y: 80, rotation: '+=10', opacity: 0, duration: 0.85, ease: 'power3.out'
+      }, 0.25)
+        .from('.uslugi__item-img--1-1', {
+          x: 70, y: 90, rotation: '+=12', opacity: 0, duration: 0.9, ease: 'power3.out'
+        }, 0.4)
+        .from('.uslugi__item-img--2', {
+          y: 85, opacity: 0, duration: 0.85, ease: 'power3.out'
+        }, 0.35)
+        .from('.uslugi__item-img--3', {
+          x: 75, y: -55, rotation: '+=8', opacity: 0, duration: 0.85, ease: 'power3.out'
+        }, 0.45);
+    });
+  })();
+
   /**
    * Инициализация слайдера
    */

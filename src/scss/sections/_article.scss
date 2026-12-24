@@ -684,6 +684,14 @@
       }
     }
 
+    div:not([class]):has(ul, ol) {
+      padding: 3rem 2rem;
+
+      @include sm {
+        padding: 2rem 1.5rem;
+      }
+    }
+
     .quote {
       display: flex;
       flex-direction: column;

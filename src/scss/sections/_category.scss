@@ -235,6 +235,7 @@
       padding: 0.7rem;
       border-radius: 1.2rem;
       border: 0.1rem solid var(--navy-10);
+      background-color: var(--white);
       transition: border-color 0.3s ease;
 
       &:hover {
@@ -429,6 +430,8 @@
         transition: .3s;
         background-position: left;
         background-repeat: no-repeat;
+
+        text-decoration: none;
 
         &:hover {
 

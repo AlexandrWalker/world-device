@@ -280,10 +280,26 @@
     }
 
     .dropdown {
+      z-index: 1;
+
+      &.is-active {
+        z-index: 2;
+
+        .dropdown__selected {
+          pointer-events: none;
+          border-color: transparent;
+
+          .dropdown__label {
+            opacity: 0;
+          }
+        }
+      }
 
       &__selected {
         background-color: var(--cyan-06);
         border: 0.1rem solid var(--cyan);
+
+        z-index: 11;
       }
 
       &__content {

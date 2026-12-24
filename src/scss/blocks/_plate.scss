@@ -2,7 +2,7 @@
 
 .plate {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: flex-end;
   width: 100%;
   height: 100%;
@@ -11,7 +11,7 @@
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 100;
+  z-index: 799;
 
   &.plate--active {
 
@@ -32,7 +32,7 @@
     padding: 1rem 1rem 1rem 3rem;
     border-radius: 1.8rem;
     background-color: var(--white);
-    margin: 0 5.2rem 1.8rem 0;
+    margin: 0 0 calc(4rem + env(safe-area-inset-bottom)) 3.3rem;
     transition: all 0.3s ease;
     box-shadow: 0px 16px 38.2px rgba(48, 99, 180, 0.1);
 
@@ -41,8 +41,10 @@
     pointer-events: none;
 
     @include sm {
+      justify-content: space-between;
+      width: 100%;
       gap: 1.5rem;
-      margin: 0 1.5rem 10rem 0;
+      margin: 0 1rem calc(7.8rem + env(safe-area-inset-bottom)) 1rem;
       border-radius: 1.2rem;
     }
   }
