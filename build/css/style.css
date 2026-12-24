@@ -11759,7 +11759,7 @@ canvas {
   .product__side {
     gap: 1rem;
     grid-column: 10/13;
-    grid-row: 1/5;
+    grid-row: 1/2;
     position: sticky;
     top: 21.1rem;
     z-index: 2;
